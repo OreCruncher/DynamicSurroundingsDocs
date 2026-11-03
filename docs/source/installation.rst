@@ -102,6 +102,8 @@ The ``/dsconflicts`` command lists what is turned off in the current session.
           (:confval:`entityEffects.enableBrushStepEffect`), as its own footstep sounds take their place.
     *   - `LambDynamicLights <https://modrinth.com/mod/lambdynamiclights>`_ or RyoamicLights
         - The light from burning mobs' flames, as it already lights burning mobs. The flames themselves stay. (*Added 1.21.1-0.4.8*)
+    *   - `Distant Horizons <https://modrinth.com/mod/distanthorizons>`_
+        - The dynamic clouds (:confval:`weatherOptions.enableDynamicClouds`), as it turns Minecraft's clouds off and draws clouds of its own. (*Added 1.21.1-0.4.9*)
 
 Shader Packs
 ~~~~~~~~~~~~

@@ -91,6 +91,13 @@ subcommand reports the current storm: its strength band, its strength as a perce
         - Strikes lightning ahead of the player, whatever the weather: a bolt to the ground (the default), spider lightning crawling under the cloud base, or a
           flash hidden in the cloud. Says so instead if the lightning is turned off (see :confval:`scaryContent.enableLightning`). (*Added 1.21.1-0.4.8*)
 
+/dsconfig preset [name]
+-----------------------
+
+With no name, lists the configuration presets in chat; click one to put the command for it in the chat box. With a name, applies that preset and saves the configuration,
+as its button in the configuration menu does, but without the confirmation screen. Works without Cloth-Config installed. See :ref:`config-presets` for what each preset
+does. (*Added 1.21.1-0.4.9*)
+
 /dsconflicts
 ------------
 

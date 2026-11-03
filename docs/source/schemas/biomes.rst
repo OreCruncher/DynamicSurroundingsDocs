@@ -65,7 +65,7 @@ The schema for a rule entry is as follows:
         - How thick the biome's fog is. Possible values are ``none``, ``light``, ``normal``, ``medium``, and ``heavy``. Default is ``null`` meaning no setting, which results in ``none``. Requires the *Biome fog* setting in :doc:`../config/modconfiguration` (:confval:`fogOptions.enableBiomeFog`).
     *   - groundFog
         - String
-        - How thick the mist lying low over the ground is in the biome. Possible values are the same as ``fogDensity``. Default is ``null`` meaning no setting, which results in ``none`` (no ground fog). Ground fog also depends on the time of day, wind, and rain, and only forms in dimensions where it is enabled (see :doc:`dimensions`). Controlled by the *Ground fog* setting in :doc:`../config/modconfiguration` (:confval:`weatherOptions.groundFogQuality`). (*Added 1.21.1-0.4.7*)
+        - How thick the mist lying low over the ground is in the biome. Possible values are the same as ``fogDensity``. Default is ``null`` meaning no setting, which results in ``none`` (no ground fog). Ground fog also depends on the time of day, wind, and rain, and only forms in dimensions where it is enabled (see :doc:`dimensions`). Controlled by the *Ground fog* setting in :doc:`../config/modconfiguration` (:confval:`weatherOptions.enableGroundFog`). (*Added 1.21.1-0.4.7*)
     *   - additionalSoundChance
         - Double
         - The chance that a sound of type ADDITION will play, checked every 4 ticks (5 times a second). Default is ``0.004``.

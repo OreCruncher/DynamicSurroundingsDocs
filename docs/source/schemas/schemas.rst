@@ -10,6 +10,7 @@ File Schemas
     biomes
     blocks
     dimensions
+    presets
 
 .. seealso::
 

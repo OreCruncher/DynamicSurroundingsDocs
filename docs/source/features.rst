@@ -3,7 +3,8 @@ Features
 
 Dynamic Surroundings adds sound and visual effects to Minecraft while staying close to the Vanilla feel of the game. It is 100% client side: it can be added to any
 mod pack, and works when playing on a Vanilla server. Almost every feature can be turned off or adjusted; the settings for each are linked below.
-See :doc:`config/modconfiguration` for all the settings, and :doc:`videos` to see many of these features in action.
+See :doc:`config/modconfiguration` for all the settings, and :doc:`videos` to see many of these features in action. Presets at the top of the configuration
+menu turn groups of features on or off, or trade detail for speed, in one go (see :ref:`config-presets`; *added 1.21.1-0.4.9*).
 
 Sound
 -----
@@ -188,7 +189,7 @@ Ground Fog
 *Added 1.21.1-0.4.7, experimental*
 
 Mist lies low over the ground in swamps and eerie biomes such as the Dark Forest, drifting with the wind. It is thickest between midnight and morning, and heavy
-rain thins it out. See :confval:`weatherOptions.groundFogQuality` to change its quality or turn it off.
+rain thins it out. See :confval:`weatherOptions.enableGroundFog` to turn it off and :confval:`weatherOptions.groundFogQuality` to change how finely it is drawn.
 
 Fog
 ~~~

@@ -15,6 +15,65 @@ of the Minecraft client overwriting any changes that have been made.
 To be able to access the mod configuration menu, Cloth-Config needs to be installed with the modpack. This applies to Fabric as well as NeoForge. Additionally, Fabric does not provide
 a mod listing feature out of the box. The mod ModMenu can be installed to provide this functionality.
 
+.. _config-presets:
+
+Presets
+-------
+
+*Added 1.21.1-0.4.9*
+
+Rows of buttons at the top of the configuration menu set a group of options in one go. A preset only sets the options it covers and leaves the rest as they are, and
+nothing remembers which preset was applied: afterwards, change any setting as usual. Clicking a button opens a confirmation screen that lists every setting the preset
+would change, by section; confirming applies and saves them. Changes made on the configuration screen that have not been saved yet are lost.
+
+Presets add up. Each feature preset turns one kind of feature on or off, so applying Vanilla+ and then RPG gives combat feedback in an otherwise plain world.
+
+.. list-table:: Feature Presets
+    :widths: auto
+    :align: center
+    :header-rows: 1
+
+    *   - Preset
+        - What it does
+    *   - Vanilla+ (``vanillaPlus``)
+        - Richer sound, vanilla looks: keeps ambience, remapped sounds, footstep accents, and waterfall sounds, and turns off combat feedback, weather and sky effects,
+          and world details.
+    *   - Atmosphere (``atmosphere``)
+        - Turns on weather and sky effects: storms and their sounds, particle rain, snow and dust, after-rain drips, snow on sides, ripples on water, window
+          streaks and frost, ground fog, fog, dynamic clouds, auroras, and wind blowing particles.
+    *   - World (``world``)
+        - Turns on world details: waterfalls, flame jets, fireflies, steam, bubble columns, and breath.
+    *   - RPG (``rpg``)
+        - Turns on combat feedback: damage pop-offs, crit words, swing, bow, jump, and toolbar sounds, flames on burning mobs, death mist, footprints, flames on
+          skulls, and projectile particle trails.
+    *   - Defaults (``defaults``)
+        - Puts every feature the presets cover back as the mod comes, with the jump sound off.
+
+The performance presets trade detail for speed. They set the ground fog's quality, the density and range of particle rain and snow, the block and entity effect ranges,
+and a few costly details: waterfall mist and froth, dynamic clouds, and the light from flame jets and fireflies. Their values were measured with benchmark runs.
+
+.. list-table:: Performance Presets
+    :widths: auto
+    :align: center
+    :header-rows: 1
+
+    *   - Preset
+        - What it does
+    *   - Low (``low``)
+        - For slower computers: ``FAST`` ground fog, half the rain, snow, and dust and nearer (range 10), block effects out to 32 blocks, entity effects out to 32,
+          and no waterfall mist or froth, dynamic clouds, or light from flame jets and fireflies.
+    *   - Medium (``medium``)
+        - Quality and ranges as the mod comes, with waterfall mist and froth, dynamic clouds, and the light from flame jets and fireflies on.
+    *   - High (``high``)
+        - For fast computers: rain, snow, and dust drawn farther (range 20), block effects out to 64 blocks, and entity effects out to 48. The ground fog stays
+          ``FANCY``: ``FABULOUS`` costs about three times as much while walking through the mist, so it is left for players to choose themselves.
+
+Since waterfall mist, dynamic clouds, and the lights are features too, a feature preset applied after Low turns them back on. Feature presets never change the
+quality or range settings, and no preset changes the HUD (compass, clock, light level overlay), :confval:`Scary Content <scaryContent.allowScaryContent>`, or settings that need a restart.
+
+``/dsconfig preset`` lists the presets in chat and ``/dsconfig preset <name>`` applies one, without Cloth-Config installed too (see :doc:`../commands/commands`).
+Modpacks can add, replace, or hide presets: see :doc:`../schemas/presets`.
+
 soundconfig.json
 ----------------
 This document is an array of Json entities with the form of:
@@ -1020,8 +1079,11 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
         // Frost forms on the outside of clear glass windows when it is cold
         // Default: true
         "enableWindowFrost": true,
-        // Mist lying low over the ground in swamps and eerie biomes: off, or how finely it is drawn. Fast costs least; Fabulous costs several times Fancy
-        // Values: NONE, FAST, FANCY, FABULOUS, default: "FANCY"
+        // Mist lying low over the ground in swamps and eerie biomes, drifting with the wind
+        // Default: true
+        "enableGroundFog": true,
+        // How finely the ground fog is drawn. Fast costs least; Fabulous costs several times Fancy
+        // Values: FAST, FANCY, FABULOUS, default: "FANCY"
         "groundFogQuality": "FANCY",
         // Clouds that change with the weather: scattered puffs that build up through fair afternoons, a low dark deck in a storm, towering in a thunderstorm. Drawn in place of vanilla's clouds
         // Default: true
@@ -1156,12 +1218,25 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
     ``dsurround:effects/frosted_windows`` block tag, which a resource pack can add to; ``/dsweather frost`` sets the frost for testing (see
     :doc:`../commands/commands`). (*Added 1.21.1-0.4.7*)
 
+.. confval:: weatherOptions.enableGroundFog
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    *Experimental*. Mist lying low over the ground in swamps and eerie biomes, drifting with the wind. Which biomes have it is ``groundFog`` in
+    :doc:`../schemas/biomes`, and which dimensions ``groundFog`` in :doc:`../schemas/dimensions`. Not used while a shader pack is in use. See
+    :confval:`weatherOptions.groundFogQuality` for how finely it is drawn. (*Added 1.21.1-0.4.9; before, turned off with the quality's* ``NONE``,
+    *which carries over*)
+
 .. confval:: weatherOptions.groundFogQuality
     :type: ``string``
     :default: ``"FANCY"``
     :no-contents-entry:
 
-    *Experimental*. Mist lying low over the ground in swamps and eerie biomes, drifting with the wind. Possible selections are ``NONE``, ``FAST``, ``FANCY``, and ``FABULOUS``. ``NONE`` turns ground fog off; ``FAST`` draws it more coarsely and costs the least; ``FABULOUS`` draws it most finely and costs several times as much as ``FANCY``. Not used while a shader pack is in use.
+    How finely the ground fog is drawn. Possible selections are ``FAST``, ``FANCY``, and ``FABULOUS``. ``FAST`` draws it more coarsely and costs the
+    least; ``FABULOUS`` draws it most finely and costs several times as much as ``FANCY``. :confval:`weatherOptions.enableGroundFog` turns it off.
+    (*Before 1.21.1-0.4.9 it also had* ``NONE``, *which turned ground fog off; an older* ``dsurround.json`` *with* ``NONE`` *loads with ground fog off
+    and the quality back at* ``FANCY``)
 
 .. confval:: weatherOptions.enableDynamicClouds
     :type: ``boolean``
@@ -1172,7 +1247,8 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
     flatten out at night, with thin streaks high above; some days are cloudier than others, and wet biomes cloudier than dry ones. A storm closes them into a
     low deck, darker underneath the thicker it is, that towers in a thunderstorm; lightning lights them from inside. Every player in a world sees the same
     clouds. Not used while a shader pack is in use, when clouds are turned off in Minecraft's Video Settings, or in dimensions that draw their own clouds (see
-    ``dynamicClouds`` in :doc:`../schemas/dimensions`); Minecraft's clouds are drawn then. See :doc:`../features`. (*Added 1.21.1-0.4.8*)
+    ``dynamicClouds`` in :doc:`../schemas/dimensions`); Minecraft's clouds are drawn then. Also not used with Distant Horizons installed, which draws clouds
+    of its own (*1.21.1-0.4.9*; see :ref:`mods-that-replace-a-feature`). See :doc:`../features`. (*Added 1.21.1-0.4.8*)
 
 .. confval:: weatherOptions.cloudDistance
     :type: ``integer``

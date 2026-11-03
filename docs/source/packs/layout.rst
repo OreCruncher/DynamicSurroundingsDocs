@@ -21,7 +21,7 @@ The layout of Dynamic Surroundings configuration files is similar between resour
 folder named ``dsconfigs``. The ``tags`` folder is for configuring Dynamic Surroundings tags, and is entirely separate from Minecraft tags. See :doc:`tagging` for more
 information.
 
-``biomes.json``, ``blocks.json``, ``dimensions.json``, ``sound_factories.json``, and ``sound_mappings.json`` are placed in the ``dsconfigs`` folder, which is in a namespace
+``biomes.json``, ``blocks.json``, ``dimensions.json``, ``presets.json``, ``sound_factories.json``, and ``sound_mappings.json`` are placed in the ``dsconfigs`` folder, which is in a namespace
 folder under ``assets`` (``assets/<namespace>/dsconfigs``). Every namespace's ``dsconfigs`` folder is read, and the files from all of them are combined.
 
 Though it's not specifically required, mod specific enhancements should be placed into a folder specific to the mod. You can see this in the Mod image where ``biomesoplenty``

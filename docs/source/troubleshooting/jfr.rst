@@ -60,6 +60,13 @@ effect seems to be what is slow. Unless a scene is named, ``general`` is recorde
 A scene holds its effect the way ``/dsweather`` does (see :doc:`../commands/commands`), and puts it back as it was when the recording is done. Recording starts
 a few seconds after the command, so the effect can fade in first.
 
+The first recording since the game started waits 10 seconds longer before it starts. Java Flight Recorder starts up in that time: its first start slows the
+game for a few seconds, which would otherwise be in the recording. Later recordings in the same session start after the usual few seconds. (*Added
+1.21.1-0.4.9*)
+
+A game that was started or joined a world only a few minutes ago is often still settling in, more so in a large modpack, and runs slower than it will later.
+For a recording that shows how the game usually runs, play for a few minutes first.
+
 The ``ground_fog``, ``weather``, and ``clouds`` scenes also need the right weather. In single player they set it with ``/weather`` and stop the weather from changing with
 ``/gamerule doWeatherCycle false``; chat lists what was sent. These are world settings, so they are not put back afterwards: run
 ``/gamerule doWeatherCycle true`` to let the weather change again. They need cheats to be allowed in the world. On a server nothing is sent, and chat says
