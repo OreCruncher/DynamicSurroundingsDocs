@@ -375,7 +375,8 @@ soundOptions
     :default: ``true``
     :no-contents-entry:
 
-    Controls whether a toast popout will be displayed when playing music that required atribution.
+    Controls whether a toast popout will be displayed when playing music that required attribution. On Minecraft 1.21.11, when Minecraft's *Music Toast* option
+    shows toasts, its toast is used instead.
 
 .. confval:: soundOptions.remapSounds
     :type: ``boolean``
@@ -1076,7 +1077,7 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
         // With particle rain on, rain drops run down the outside of windows in stick-and-slide streaks
         // Default: true
         "enableWindowStreaks": true,
-        // Frost forms on the outside of clear glass windows when it is cold
+        // Frost forms on the outside of glass windows when it is cold (clear glass only on Minecraft 1.21.1)
         // Default: true
         "enableWindowFrost": true,
         // Mist lying low over the ground in swamps and eerie biomes, drifting with the wind
@@ -1088,7 +1089,7 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
         // Clouds that change with the weather: scattered puffs that build up through fair afternoons, a low dark deck in a storm, towering in a thunderstorm. Drawn in place of vanilla's clouds
         // Default: true
         "enableDynamicClouds": true,
-        // How far dynamic clouds reach, in chunks, whatever the render distance
+        // How far dynamic clouds reach, in chunks, whatever the render distance (Minecraft 1.21.1 only)
         // Range: 8 - 32, default: 24
         "cloudDistance": 24
       }
@@ -1210,7 +1211,7 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
     :default: ``true``
     :no-contents-entry:
 
-    When it is cold, frost grows on the outside of clear glass blocks and panes, in from the edges of the window and thickest along its bottom. It follows the
+    When it is cold, frost grows on the outside of glass blocks and panes (clear glass only on Minecraft 1.21.1), in from the edges of the window and thickest along its bottom. It follows the
     temperature where the window is, Serene Seasons' included, and the time of day: it is thickest just before sunrise, and in a cool biome gone by the afternoon,
     while in the bitter cold some of it lasts all day. The sun melts it from the windows it shines on, east facing ones in the morning and west facing ones in the
     evening; north and south facing windows keep theirs. Glass under cover frosts less, and windows indoors stay clear. Frost creeps in over a couple of minutes,
@@ -1256,7 +1257,8 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
     :no-contents-entry:
 
     How far the dynamic clouds reach, in chunks, from 8 to 32, whatever the render distance: farther shows more of the sky covered toward the horizon, and
-    costs a little more. The fog of rain and dust storms still closes in on them, as it does on the land. (*Added 1.21.1-0.4.8*)
+    costs a little more. The fog of rain and dust storms still closes in on them, as it does on the land. (*Added 1.21.1-0.4.8, Minecraft 1.21.1 only*: on
+    1.21.11 the clouds reach as far as Minecraft's *Cloud Distance* option.)
 
 fogOptions
 ++++++++++
@@ -1412,6 +1414,7 @@ and :confval:`generalOptions.registerCommands`; values set there are carried ove
         // Default: false
         "voiceChatHearSelf": false,
         // Fixes for problems other mods cause, each of which can be turned off should it cause a problem of its own
+        // (Minecraft 1.21.1 only)
         "guards": {
           // Put back the drawing state another mod's particle changes while Minecraft's particles are drawn, which draws them as squares, and draw that particle on its own. Turn off if it causes a problem
           // Default: true
@@ -1452,7 +1455,8 @@ and :confval:`generalOptions.registerCommands`; values set there are carried ove
 Guards
 ~~~~~~
 
-Fixes for problems other mods cause. Each can be turned off, should it ever cause a problem of its own. (*Added 1.21.1-0.4.8*)
+Fixes for problems other mods cause. Each can be turned off, should it ever cause a problem of its own. (*Added 1.21.1-0.4.8, Minecraft 1.21.1 only*: the
+problem below doesn't happen on 1.21.11, so this group isn't there.)
 
 .. confval:: diagnostics.guards.repairParticleBatches
     :type: ``boolean``

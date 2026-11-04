@@ -116,7 +116,7 @@ For a while after the rain stops, water keeps dripping from the lowest leaves of
 Rain, snow, and dust blown in under an overhang drift a little way in, out of the wind, and fade, rather than stopping at the roof's edge; snowflakes that reach
 the ground beneath lie there, and rain splashes on a porch floor (*added 1.21.1-0.4.8*). Rain and snow also stop on top of blocks from other mods that
 Minecraft's own rain falls through, such as Mekanism's energy cube (*1.21.1-0.4.8*).
-In the cold, frost grows on the outside of clear glass windows, in from their edges, thickest before sunrise; the sun melts it from east facing windows in the
+In the cold, frost grows on the outside of glass windows (clear glass only on Minecraft 1.21.1), in from their edges, thickest before sunrise; the sun melts it from east facing windows in the
 morning and west facing ones in the evening.
 
 * :confval:`weatherOptions.enableStormSimulation` turns storm strength on or off.
@@ -168,7 +168,8 @@ wind up high, which follows the day's wind. Far off they fade out into the fog: 
 dust storm hides all but what is right overhead.
 
 * :confval:`weatherOptions.enableDynamicClouds` turns them on or off; Minecraft's own clouds are drawn when they are off.
-* :confval:`weatherOptions.cloudDistance` sets how far they reach, whatever the render distance.
+* :confval:`weatherOptions.cloudDistance` sets how far they reach, whatever the render distance, on Minecraft 1.21.1. On 1.21.11 they reach as far as
+  Minecraft's *Cloud Distance* option.
 
 They are not drawn while a shader pack is in use, when clouds are turned off in Minecraft's Video Settings, or in dimensions that draw their own clouds
 (see ``dynamicClouds`` in :doc:`schemas/dimensions`). ``/dsweather clouds`` holds how much of the sky they cover, to see how they look; see
@@ -352,6 +353,6 @@ Other
   effects around them, without crowding Minecraft's F3 screen. With Simple Voice Chat installed, it also shows whether voices are processed and how many are
   playing.
 * **Commands**: client side commands for reloading configuration, testing scripts, and dumping configuration. See :doc:`commands/commands`.
-* **Guards** (*added 1.21.1-0.4.8*): fixes for problems other mods cause, each of which can be turned off. The first repairs particles drawn as squares when
+* **Guards** (*added 1.21.1-0.4.8, Minecraft 1.21.1 only*): fixes for problems other mods cause, each of which can be turned off. The first repairs particles drawn as squares when
   another mod's particle spoils Minecraft's particle drawing, and names that particle in the log; see :confval:`diagnostics.guards.repairParticleBatches` and
   :doc:`troubleshooting/troubleshooting`.

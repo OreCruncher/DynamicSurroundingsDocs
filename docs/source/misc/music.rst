@@ -87,7 +87,7 @@ These settings in the mod configuration affect music. See :doc:`../config/modcon
           were not in creative mode. Default is ``false``.
     *   - :confval:`soundOptions.displayToastMessagesForMusic`
         - Displays a toast with the title and author of a track when it starts, if a title and credits are defined for it in ``sounds.json`` (see :doc:`../schemas/sounds`). Requires the
-          music manager to be replaced. Default is ``true``.
+          music manager to be replaced. On Minecraft 1.21.11, when Minecraft's *Music Toast* option shows toasts, its toast is used instead. Default is ``true``.
 
 The volume of music is controlled by the *Music* slider in Minecraft's *Music & Sounds* options.
 

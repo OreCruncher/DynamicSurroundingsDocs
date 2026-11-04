@@ -16,22 +16,41 @@ Both Fabric and NeoForge versions have a dependency on the Architectury mod. Tha
 * `Architectury on CurseForge <https://www.curseforge.com/minecraft/mc-mods/architectury-api>`_
 * `Architectury on Modrinth <https://modrinth.com/mod/architectury-api>`_
 
-Core
-~~~~
+.. list-table::
+    :widths: auto
+    :align: center
+    :header-rows: 1
 
-* Java 21+
-* Architectury 13.0.8+
+    *   -
+        - Minecraft 1.21.11
+        - Minecraft 1.21.1
+    *   - Java
+        - 21+
+        - 21+
+    *   - Architectury
+        - 19.0.1+
+        - 13.0.8+
+    *   - Fabric Loader
+        - 0.19.3+
+        - 0.16.9+
+    *   - Fabric API
+        - 0.141.6+1.21.11+
+        - 0.110.0+1.21.1+
+    *   - NeoForge
+        - 21.11.13+
+        - 21.1.84+
 
-Fabric
-~~~~~~
+Differences on Minecraft 1.21.11
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* Loader 0.16.9+
-* Fabric API 0.110.0+1.21.1+
+Dynamic Surroundings 5.0.0 for Minecraft 1.21.11 has every feature of 0.4.9 for Minecraft 1.21.1, with these differences:
 
-NeoForge
-~~~~~~~~
-
-* NeoForge 21.1.84+
+* Dynamic clouds reach as far as Minecraft's *Cloud Distance* option, in place of :confval:`weatherOptions.cloudDistance`.
+* When Minecraft's *Music Toast* option shows toasts, its toast is used for music credits in place of the mod's.
+* Key bindings are listed under their own *Dynamic Surroundings* category.
+* The particle repair guard (:confval:`diagnostics.guards.repairParticleBatches`) isn't needed and isn't included.
+* Window frost grows on all glass, including stained and tinted glass, not only clear glass.
+* With a shader pack in use, the branching lightning is drawn, with the shader pack's look (see `Shader Packs`_).
 
 Optional Dependencies
 ---------------------
@@ -48,7 +67,7 @@ Recommended
 
     *   - Mod
         - What it adds
-    *   - `Cloth Config <https://modrinth.com/mod/cloth-config>`_ (15.0.140+)
+    *   - `Cloth Config <https://modrinth.com/mod/cloth-config>`_ (21.11.153+ on 1.21.11, 15.0.140+ on 1.21.1)
         - The in-game configuration menu. Without it, settings can only be changed by editing ``dsurround.json``. See :doc:`config/modconfiguration`.
     *   - `Mod Menu <https://modrinth.com/mod/modmenu>`_ (Fabric only)
         - Fabric has no mod list of its own. Mod Menu adds one, from which the Dynamic Surroundings configuration menu can be opened. When Mod Menu is installed, the
@@ -111,7 +130,8 @@ Shader Packs
 With `Iris <https://modrinth.com/mod/iris>`_ (or Oculus on NeoForge), Dynamic Surroundings works as usual until a shader pack is turned on. While a shader pack
 is in use, the effects that draw with Dynamic Surroundings' own shaders are not shown, because the shader pack replaces the drawing they rely on: particle rain and
 snow, dust storms, ground fog, auroras, and the light cast by fireflies and flame jets. Burning mobs keep Minecraft's fire, and no footprints are left
-(*1.21.1-0.4.8*). Minecraft's own clouds and lightning bolts are drawn in place of the dynamic clouds and the branching lightning (*1.21.1-0.4.8*).
+(*1.21.1-0.4.8*). Minecraft's own clouds are drawn in place of the dynamic clouds. On Minecraft 1.21.1, Minecraft's own lightning bolts are drawn in place of the
+branching lightning (*1.21.1-0.4.8*); on 1.21.11 the branching lightning is drawn, with the shader pack's look (*1.21.11-5.0.0*).
 
 Quilt
 ~~~~~

@@ -126,8 +126,8 @@ Block Tags
     *   - ``dsurround:effects/windows``
         - Windows: blocks that particle rain runs down the sides of in streaks, such as glass blocks and panes. (*Added 1.21.1-0.4.7*)
     *   - ``dsurround:effects/frosted_windows``
-        - Windows that frost on the outside in the cold: clear glass blocks and panes. Frost is drawn where the block's shape is, so a pane frosts in the
-          middle of its block. Tinted and stained glass are left out for now. (*Added 1.21.1-0.4.7*)
+        - Windows that frost on the outside in the cold: glass blocks and panes. Frost is drawn where the block's shape is, so a pane frosts in the
+          middle of its block. On Minecraft 1.21.1 this is clear glass only; tinted and stained glass are left out. On 1.21.11 it is all glass. (*Added 1.21.1-0.4.7*)
     *   - ``dsurround:effects/footprints``
         - Blocks that feet leave prints in, such as dirt, grass, sand, farmland, paths, clay, and snow. Blocks that sound like sand, gravel, snow, mud, or soul sand
           underfoot take prints without being tagged. (*Added 1.21.1-0.4.8*)
