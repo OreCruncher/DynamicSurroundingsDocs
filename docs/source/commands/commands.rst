@@ -132,6 +132,30 @@ summary added 1.21.1-0.4.8*)
     *   - clouds
         - The dynamic clouds in a thunderstorm at full strength, half the sky covered with tall clouds. In single player it also starts the thunderstorm.
           (*Added 1.21.1-0.4.8*)
+    *   - aurora
+        - A storm of the realistic aurora at its height, overhead. (*Added 26.3-5.1.0*)
+
+/dsaurora [subcommand]
+----------------------
+
+Shows tonight's realistic aurora in chat: how active it is, how far through its night, its colors, and how far away its arcs are. The subcommands hold one look until
+``/dsaurora clear`` or disconnecting, to check it. They do nothing with :confval:`auroraOptions.style` set to ``CLASSIC``. (*Added 26.3-5.1.0*)
+
+.. list-table:: Aurora Subcommands
+    :widths: auto
+    :align: center
+    :header-rows: 1
+
+    *   - Subcommand
+        - Comment
+    *   - activity quiet|moderate|active|storm
+        - Holds how active the aurora is. It shows tonight whatever :confval:`auroraOptions.chance` says, at night, in a cold biome.
+    *   - phase growth|breakup|expansion|recovery
+        - Holds the aurora at that point in its night.
+    *   - colour normal|red|pink|crimson
+        - Holds the aurora's colors.
+    *   - clear
+        - Lets the aurora follow its night again.
 
 /dsdump <subcommand>
 --------------------

@@ -131,6 +131,10 @@ Block Tags
     *   - ``dsurround:effects/footprints``
         - Blocks that feet leave prints in, such as dirt, grass, sand, farmland, paths, clay, and snow. Blocks that sound like sand, gravel, snow, mud, or soul sand
           underfoot take prints without being tagged. (*Added 1.21.1-0.4.8*)
+    *   - ``dsurround:effects/tracks_snow``, ``tracks_mud``, ``tracks_sand``, ``tracks_red_sand``, ``tracks_soul_sand``
+        - Blocks that feet pick up that material from, to track onto hard ground. See :confval:`entityEffects.enableTrackedFootprints`. (*Added 26.3-5.1.0*)
+    *   - ``dsurround:effects/tracks_mud_when_wet``
+        - Blocks that give mud prints in the rain, such as grass and dirt. (*Added 26.3-5.1.0*)
     *   - ``dsurround:effects/frog_croaks``
         - Blocks where frogs croak now and then, such as lily pads, including those of Biomes O' Plenty, Twilight Forest, Oh The Biomes We've Gone, and Regions
           Unexplored. More often at night, and not while the player is inside or when it is cold enough for water to freeze. (*Added 1.21.1-0.4.8*)

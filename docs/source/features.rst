@@ -54,7 +54,7 @@ the same way, so a player talking in a cave echoes and, with occlusion on, a pla
 * :confval:`enhancedSounds.enableVoiceChatProcessing` turns this on or off.
 * :confval:`diagnostics.voiceChatHearSelf` plays your own voice back to you, for hearing the effect without a second player.
 
-Enhanced sound processing is turned off when Sound Physics Remastered is installed, as it provides its own, for voices too.
+Enhanced sound processing is turned off when Sound Physics Remastered or Sound Physics Perfected is installed, as each provides its own, for voices too.
 
 Footsteps and Movement
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -203,8 +203,16 @@ Auroras
 
 *Added 1.21.1-0.4.6*
 
-On some nights, curtains of light shimmer in the northern sky over cold biomes. See :confval:`auroraOptions.enableAuroras`. Auroras are not shown while a shader
-pack is in use.
+On some nights, light shimmers in the sky over cold biomes. See :confval:`auroraOptions.enableAuroras`. Auroras are not shown while a shader pack is in use.
+:confval:`auroraOptions.style` picks how they look.
+
+The realistic aurora (*added 26.3-5.1.0*, and the default there) is modeled on real ones. Arcs of light stand high in the sky along the magnetic east-west, folding and
+leaning as real ones do, green with red above and a pink fringe, with blue-violet where sunlight reaches their tops. A night's aurora grows, breaks up brighter and closer,
+and fades into pulsing patches toward morning. Some nights are quiet and some active, with rays, and now and then a night builds into a storm that is brighter and redder
+and can reach overhead (:confval:`auroraOptions.realistic.stormChance`). A bright moon washes out the faint parts (:confval:`auroraOptions.realistic.moonWashout`). Every
+player in a world sees the same aurora. ``/dsaurora`` shows tonight's, and can hold one to look at (see :doc:`commands/commands`).
+
+The classic aurora is the original Dynamic Surroundings curtains of light in the northern sky, and is the only style on 1.21.11 and 1.21.1.
 
 Block Effects
 -------------
@@ -222,6 +230,9 @@ Waterfalls
 
 Water falling from a height splashes and roars where it lands, throwing up mist. Foam forms on the water and is carried along by the current, and water stepping
 down a single block makes a gentle sound. Taller waterfalls are louder and splash more. See :confval:`waterfallOptions.enableWaterfalls`.
+
+Rings spread on the water where a waterfall lands in still water, and spray leaves a ripple where it falls back on the water, as rain does. See
+:confval:`waterfallOptions.enableRings`. (*Added 26.3-5.1.0*)
 
 Steam and Flame Jets
 ~~~~~~~~~~~~~~~~~~~~
@@ -241,6 +252,26 @@ Water Ripples and Bubbles
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Rain landing on water makes ripples, and bubble columns rise underwater. See :confval:`blockEffects.waterRippleStyle` and :confval:`blockEffects.bubbleColumnEnabled`.
+Water ripples take the light of where they are, so they are dim at night (*since 26.3-5.1.0*).
+
+Rings and Wakes
+~~~~~~~~~~~~~~~
+
+*Added 26.3-5.1.0*
+
+Rings spread on the water where players and mobs fall in, bigger for taller falls and bigger bodies. Moving through the water leaves rings that open out behind, and
+players and mobs make a ring as they bob at the surface. A boat sitting in the water makes one every couple of seconds, and a boat under way sheds foam that coasts out,
+slows and fades. See :confval:`entityEffects.enableSplashRings` and :confval:`entityEffects.enableBobbingRings`; rings follow :confval:`blockEffects.waterRippleStyle`,
+and a boat's foam follows :confval:`waterfallOptions.enableFroth`.
+
+Beach Waves
+~~~~~~~~~~~
+
+*Added 26.3-5.1.0, experimental*
+
+Foam rolls in over the water and up the shore of oceans and large lakes in a steady rhythm, rippling along the shore, then back. In a storm the waves are closer
+together and the foam is thicker, with some of it running further up the shore. See
+:confval:`blockEffects.enableBeachWaves`.
 
 Player and Entity Effects
 -------------------------
@@ -300,6 +331,20 @@ than their size alone gives (the ``footprints/large`` and ``footprints/small`` t
 Prints fade after about 10 seconds, or a minute in snow, and wash away faster where rain falls on them in the open. They go when the ground under them changes.
 No prints are left while sneaking, swimming or riding, by invisible mobs, with Particles set to Minimal, or while a shader pack is in use. See
 :confval:`entityEffects.enableFootprints`, and :doc:`packs/tagging` for the tags.
+
+Tracked footprints (*added 26.3-5.1.0*): feet carry what they walk through, and leave colored prints that fade with each step. Snow, mud, sand, red sand, soul sand, and
+water track onto hard ground; snow and mud show on soft ground too, then give way to normal prints. Walking on grass or dirt in the rain leaves mud prints, and picks up
+mud to track onward. See :confval:`entityEffects.enableTrackedFootprints`.
+
+Target Portrait
+~~~~~~~~~~~~~~~
+
+*Added 26.3-5.1.0, experimental*
+
+The head, name, and health of the mob being looked at, in the top left of the screen, with its bar colored for hostile, neutral, or passive. A row of badges under the
+portrait shows the effects on the mob. Effects with hidden particles can't be seen, as a mob's effects aren't sent to the client. It is drawn with Minecraft's toast and
+boss bar sprites, so resource packs restyle it. Off by default; see :confval:`targetPortraitOptions.enableTargetPortrait`. With Jade, its *Display Entities* option can be
+turned off so they don't both show.
 
 Compass and Clock
 ~~~~~~~~~~~~~~~~~

@@ -19,9 +19,25 @@ What to Include in a Report
 Before Reporting
 ----------------
 
+* **If a feature is turned on and isn't working, turn off any shader pack and try again.** See `A Feature Is On but Not Working`_.
 * Check the list of mods that replace a Dynamic Surroundings feature in :doc:`../installation`. When one is installed, Dynamic Surroundings turns its own version
   off on purpose. ``/dsconflicts`` lists what has been turned off in the current session, and which mod it was turned off for.
 * If the problem might be caused by another mod, check whether it still happens with that mod removed. Say so in the report either way.
+
+A Feature Is On but Not Working
+-------------------------------
+
+The most common cause is a shader pack. While one is in use, particle rain and snow, dust storms, ground fog, window frost, auroras, dynamic clouds, footprints, the
+flames on burning mobs, and the light cast by fireflies and flame jets are all turned off, whatever the configuration says. Nothing appears in the log or in
+``/dsconflicts`` when this happens. See `Shader Packs <../installation.html#shader-packs>`_.
+
+Before opening an issue:
+
+#. Turn the shader pack off in Iris's *Shader Packs* screen and look again. Clearing the selected pack is enough; Iris can stay installed.
+#. If the feature comes back, that is the shader pack, and it isn't a bug. Clouds missing altogether are a matter for the shader pack's own settings, as it draws
+   Minecraft's clouds in place of the dynamic ones.
+#. If the feature is still missing, run ``/dsconflicts``, as another mod may have replaced it.
+#. If it is still missing after that, open an issue, and say that it happens with no shader pack in use.
 
 Particles Drawn as Squares
 --------------------------

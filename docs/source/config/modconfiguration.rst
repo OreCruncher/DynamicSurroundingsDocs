@@ -42,15 +42,15 @@ Presets add up. Each feature preset turns one kind of feature on or off, so appl
         - Turns on weather and sky effects: storms and their sounds, particle rain, snow and dust, after-rain drips, snow on sides, ripples on water, window
           streaks and frost, ground fog, fog, dynamic clouds, auroras, and wind blowing particles.
     *   - World (``world``)
-        - Turns on world details: waterfalls, flame jets, fireflies, steam, bubble columns, and breath.
+        - Turns on world details: waterfalls, flame jets, fireflies, steam, bubble columns, and breath. On 26.3, also rings on the water and beach waves.
     *   - RPG (``rpg``)
         - Turns on combat feedback: damage pop-offs, crit words, swing, bow, jump, and toolbar sounds, flames on burning mobs, death mist, footprints, flames on
-          skulls, and projectile particle trails.
+          skulls, and projectile particle trails. On 26.3, also tracked footprints and the target portrait.
     *   - Defaults (``defaults``)
         - Puts every feature the presets cover back as the mod comes, with the jump sound off.
 
-The performance presets trade detail for speed. They set the ground fog's quality, the density and range of particle rain and snow, the block and entity effect ranges,
-and a few costly details: waterfall mist and froth, dynamic clouds, and the light from flame jets and fireflies. Their values were measured with benchmark runs.
+The performance presets trade detail for speed. They set the ground fog's and the realistic aurora's quality, the density and range of particle rain and snow, the block and entity effect ranges,
+and a few costly details: waterfall mist, froth, and rings, dynamic clouds, and the light from flame jets and fireflies. Their values were measured with benchmark runs.
 
 .. list-table:: Performance Presets
     :widths: auto
@@ -60,10 +60,10 @@ and a few costly details: waterfall mist and froth, dynamic clouds, and the ligh
     *   - Preset
         - What it does
     *   - Low (``low``)
-        - For slower computers: ``FAST`` ground fog, half the rain, snow, and dust and nearer (range 10), block effects out to 32 blocks, entity effects out to 32,
-          and no waterfall mist or froth, dynamic clouds, or light from flame jets and fireflies.
+        - For slower computers: ``FAST`` ground fog and aurora, half the rain, snow, and dust and nearer (range 10), block effects out to 32 blocks, entity effects out to 32,
+          and no waterfall mist, froth, or rings, dynamic clouds, or light from flame jets and fireflies.
     *   - Medium (``medium``)
-        - Quality and ranges as the mod comes, with waterfall mist and froth, dynamic clouds, and the light from flame jets and fireflies on.
+        - Quality and ranges as the mod comes, with waterfall mist, froth, and rings, dynamic clouds, and the light from flame jets and fireflies on.
     *   - High (``high``)
         - For fast computers: rain, snow, and dust drawn farther (range 20), block effects out to 64 blocks, and entity effects out to 48. The ground fog stays
           ``FANCY``: ``FABULOUS`` costs about three times as much while walking through the mist, so it is left for players to choose themselves.
@@ -449,7 +449,10 @@ blockEffects
         "bubbleColumnEnabled": true,
         // The style of water ripple to render when a drop hits a fluid
         // Values: NONE, PIXELATED_CIRCLE, default: "PIXELATED_CIRCLE"
-        "waterRippleStyle": "PIXELATED_CIRCLE"
+        "waterRippleStyle": "PIXELATED_CIRCLE",
+        // Enable/disable waves lapping on the shores of oceans and large lakes, bigger in a storm (Minecraft 26.3)
+        // Default: true
+        "enableBeachWaves": true
       }
     }
 
@@ -488,7 +491,14 @@ blockEffects
     :default: ``"PIXELATED_CIRCLE"``
     :no-contents-entry:
 
-    The style of water ripple for when rain hits a liquid surface. Currently ``PIXELATED_CIRCLE`` is the only option.
+    The style of water ripple for when rain hits a liquid surface. Currently ``PIXELATED_CIRCLE`` is the only option. Rings and wakes on the water follow it too.
+
+.. confval:: blockEffects.enableBeachWaves
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    *Experimental*. Foam rolling in over the water and up the shore of oceans and large lakes in a steady rhythm, bigger and closer together in a storm. (*Added 26.3-5.1.0*)
 
 waterfallOptions
 ++++++++++++++++
@@ -514,7 +524,10 @@ waterfallOptions
         "enableMist": true,
         // Enable/disable water froth: foam where flowing water drops one block (with a gentle sound) and around where waterfalls land
         // Default: true
-        "enableFroth": true
+        "enableFroth": true,
+        // Enable/disable rings spreading on the water where a waterfall lands; follows the Water Ripple Style (Minecraft 26.3)
+        // Default: true
+        "enableRings": true
       }
     }
 
@@ -552,6 +565,13 @@ waterfallOptions
     :no-contents-entry:
 
     Enables water froth: foam on the water, carried along by the current. Forms where flowing water drops one block (on every step down a slope, with a gentle sound) and around where waterfalls land.
+
+.. confval:: waterfallOptions.enableRings
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Rings spreading on the water where a waterfall lands in still water. They follow :confval:`blockEffects.waterRippleStyle`. (*Added 26.3-5.1.0*)
 
 flameJetOptions
 +++++++++++++++
@@ -676,6 +696,15 @@ entityEffects
         // Enable/disable footprints left by players and mobs walking on soft ground: dirt, sand, gravel, snow, mud
         // Default: true
         "enableFootprints": true,
+        // Enable/disable feet tracking snow, mud, sand and water onto hard ground; needs footprints on (Minecraft 26.3)
+        // Default: true
+        "enableTrackedFootprints": true,
+        // Enable/disable rings spreading on the water where players and mobs fall in; follows the Water Ripple Style (Minecraft 26.3)
+        // Default: true
+        "enableSplashRings": true,
+        // Enable/disable rings spreading on the water from players and mobs bobbing, and from boats; follows the Water Ripple Style (Minecraft 26.3)
+        // Default: true
+        "enableBobbingRings": true,
         // The look of players' footprints
         // Values: SHOE, SQUARE, HORSESHOE, BIRD, PAW, SQUARE_SOLID, LOWRES_SQUARE, default: "SQUARE"
         "footprintStyle": "SQUARE"
@@ -776,6 +805,28 @@ entityEffects
 
     Enables footprints left by players and mobs walking on soft ground: dirt, grass, sand, gravel, snow, and mud. Prints fade after a while, last longer in snow, and wash away faster in the rain. None while sneaking, with Particles on Minimal, or while a shader pack is in use. (*Added 1.21.1-0.4.8*)
 
+.. confval:: entityEffects.enableTrackedFootprints
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Feet track what they walked through onto hard ground: snow, mud, sand, soul sand, and water, fainter with each step. Walking on grass or dirt in the rain picks up mud.
+    Needs :confval:`entityEffects.enableFootprints` on. Mods and packs can add blocks with the ``tracks_*`` tags; see :doc:`../packs/tagging`. (*Added 26.3-5.1.0*)
+
+.. confval:: entityEffects.enableSplashRings
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Rings spreading on the water where players and mobs fall in, bigger for taller falls and bigger bodies. They follow :confval:`blockEffects.waterRippleStyle`. (*Added 26.3-5.1.0*)
+
+.. confval:: entityEffects.enableBobbingRings
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Rings spreading on the water from players and mobs moving or bobbing at the surface, and from boats. They follow :confval:`blockEffects.waterRippleStyle`. (*Added 26.3-5.1.0*)
+
 .. confval:: entityEffects.footprintStyle
     :type: ``string``
     :default: ``SQUARE``
@@ -866,6 +917,50 @@ particleTweaks
     *Added 1.21.1-0.4.7*. Particles from Minecraft and other mods, such as smoke, ash, falling leaves, and spores, drift with the simulated wind when they are
     made out in the open. Particles made indoors or in a cave are left as they are. Which particles drift is set by the ``dsurround:effects/wind_blown``
     particle type tag; see :doc:`../packs/tagging`.
+
+targetPortraitOptions
++++++++++++++++++++++
+
+*Added 26.3-5.1.0*
+
+.. code-block:: JSON
+
+    {
+      // Configuration options for the target portrait
+      "targetPortraitOptions": {
+        // Shows a portrait of the mob you are looking at in the top left of the screen, with its name and health
+        // Default: false
+        "enableTargetPortrait": false,
+        // Shows a row of badges under the portrait for the effects showing on the mob
+        // Default: true
+        "showEffects": true,
+        // Scales the portrait by the specified amount
+        // Range: 0.5 - 3, step: 0.1, default: 1.0
+        "scale": 1.0
+      }
+    }
+
+.. confval:: targetPortraitOptions.enableTargetPortrait
+    :type: ``boolean``
+    :default: ``false``
+    :no-contents-entry:
+
+    *Experimental*. Shows a portrait of the mob you are looking at in the top left of the screen, with its name and health. With Jade installed, its *Display Entities* option
+    can be turned off so they don't both show.
+
+.. confval:: targetPortraitOptions.showEffects
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    *Experimental*. Shows a row of badges under the portrait for the effects showing on the mob. Effects with hidden particles can't be seen.
+
+.. confval:: targetPortraitOptions.scale
+    :type: ``double``
+    :default: ``1.0``
+    :no-contents-entry:
+
+    *Experimental*. Scales the portrait by the specified amount. This value can be 0.5 - 3.
 
 compassAndClockOptions
 ++++++++++++++++++++++
@@ -1329,9 +1424,27 @@ auroraOptions
         // Percent of nights with an aurora
         // Range: 0 - 100, default: 33
         "chance": 33,
-        // The most curtains of light an aurora can have
-        // Range: 1 - 3, default: 3
-        "maxBands": 3
+        // How auroras look: REALISTIC, modeled on real auroras, or CLASSIC, the original Dynamic Surroundings curtains (Minecraft 26.3)
+        // Values: CLASSIC, REALISTIC, default: "REALISTIC"
+        "style": "REALISTIC",
+        // Settings for the classic aurora (on Minecraft 1.21.11 and 1.21.1, maxBands is directly in auroraOptions)
+        "classic": {
+          // The most curtains of light an aurora can have
+          // Range: 1 - 3, default: 3
+          "maxBands": 3
+        },
+        // Settings for the realistic aurora (Minecraft 26.3)
+        "realistic": {
+          // Percent of aurora nights that build into a storm: brighter, redder, and able to reach overhead
+          // Range: 0 - 100, default: 10
+          "stormChance": 10,
+          // How finely the realistic aurora is drawn: FANCY at the screen's size, FAST at half (a quarter of the cost, its finest rays a little softer)
+          // Values: FAST, FANCY, default: "FANCY"
+          "quality": "FANCY",
+          // A bright moon washes out faint auroras, as it does the real ones
+          // Default: true
+          "moonWashout": true
+        }
       }
     }
 
@@ -1349,12 +1462,43 @@ auroraOptions
 
     Percent of nights with an aurora. Every player in a world sees the same aurora on the same night. This value can be 0 - 100.
 
-.. confval:: auroraOptions.maxBands
+.. confval:: auroraOptions.style
+    :type: ``string``
+    :default: ``"REALISTIC"``
+    :no-contents-entry:
+
+    How auroras look. ``REALISTIC``: modeled on real auroras, arcs of light high in the sky with their colors and rays, changing through the night, and now and then a storm
+    overhead. ``CLASSIC``: the original Dynamic Surroundings curtains of light. (*Added 26.3-5.1.0*)
+
+.. confval:: auroraOptions.classic.maxBands
     :type: ``integer``
     :default: ``3``
     :no-contents-entry:
 
-    The most curtains of light, side by side, that an aurora can have. This value can be 1 - 3.
+    The most curtains of light, side by side, that an aurora can have. This value can be 1 - 3. (*Formerly* ``auroraOptions.maxBands``, *which it still is on Minecraft
+    1.21.11 and 1.21.1*)
+
+.. confval:: auroraOptions.realistic.stormChance
+    :type: ``integer``
+    :default: ``10``
+    :no-contents-entry:
+
+    Percent of aurora nights that build into a storm: brighter and redder, and able to reach overhead. This value can be 0 - 100. (*Added 26.3-5.1.0*)
+
+.. confval:: auroraOptions.realistic.quality
+    :type: ``string``
+    :default: ``"FANCY"``
+    :no-contents-entry:
+
+    How finely the realistic aurora is drawn. ``FANCY``: at the screen's size. ``FAST``: at half the size, for a quarter of the cost, its finest rays a little softer. The Low
+    preset sets ``FAST``. (*Added 26.3-5.1.0*)
+
+.. confval:: auroraOptions.realistic.moonWashout
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    A bright moon lights the sky, and faint auroras are lost against it, as real ones are; bright ones still show. Strongest with a full moon high in the sky. (*Added 26.3-5.1.0*)
 
 musicManagerOptions
 +++++++++++++++++++

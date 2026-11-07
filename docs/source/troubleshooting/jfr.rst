@@ -56,6 +56,9 @@ effect seems to be what is slow. Unless a scene is named, ``general`` is recorde
         - The dynamic clouds in a thunderstorm at full strength, half the sky covered with tall clouds. In single player it also starts the thunderstorm.
           (*Added 1.21.1-0.4.8*)
         - Look up and around at the clouds, out in the open, and keep still.
+    *   - ``aurora``
+        - A storm of the realistic aurora at its height, overhead. (*Added 26.3-5.1.0*)
+        - Look straight up, into the corona, and keep still.
 
 A scene holds its effect the way ``/dsweather`` does (see :doc:`../commands/commands`), and puts it back as it was when the recording is done. Recording starts
 a few seconds after the command, so the effect can fade in first.
