@@ -57,6 +57,7 @@ subcommand reports the current storm: its strength band, its strength as a perce
         - Comment
     *   - strength \<0-100>
         - Holds storms at the given percent of full strength. If it is not raining, the strength takes effect once it rains (for example, after ``/weather rain``).
+          Everything that follows the storm follows it, beach waves and mud footprints included (*since 26.3-5.2.0*).
     *   - clear
         - Removes the storm strength override so storms are simulated again.
     *   - wind
@@ -104,6 +105,19 @@ does. (*Added 1.21.1-0.4.9*)
 Lists in chat the Dynamic Surroundings features that are turned off in this session because another mod is installed, and which mod each one stands aside for;
 for example, particle rain and snow when Particle Rain is installed. If nothing is turned off, it says so. The same list is written to the log at startup and shown
 in the diagnostic overlay. See :ref:`mods-that-replace-a-feature` for the mods involved. (*Added 1.21.1-0.4.7*)
+
+While a shader pack is in use, it also lists the effects the shader pack keeps off, of those switched on in the configuration: auroras, ground fog, dynamic
+clouds, particle weather, window frost, the lights from fireflies, flame jets and burning mobs, soft particle edges, flames on burning mobs, footprints, and
+apparitions. See `Shader Packs <../installation.html#shader-packs>`_. (*Since 26.3-5.2.0*)
+
+/dsactor [kind]
+---------------
+
+With no kind, lists how many of each kind of world actor are about. With a kind (``dust_devil``, ``waterspout``, ``snowspout``, ``firespout``, ``wisp``,
+``apparition``), starts one about 16 blocks ahead of the player, whatever the biome, weather and time, for seeing how it looks. A waterspout needs open water
+there and a firespout open lava; it says so if there is none, or if world actors or that kind are turned off in the configuration or in this dimension.
+Apparitions are capped at three at a time, so one summoned past that takes the place of one there is. See `World Actors <../features.html#world-actors>`_.
+(*Added 26.3-5.2.0*)
 
 /dsprofile [scene] [seconds]
 ----------------------------

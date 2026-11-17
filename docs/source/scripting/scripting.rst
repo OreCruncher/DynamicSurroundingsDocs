@@ -44,6 +44,16 @@ Only the ``biome``, ``lib``, ``math``, and ``platform`` namespaces are available
 
 The ``/dsscript`` command can be used to test a script in game. See :doc:`../commands/commands`.
 
+Definitions
+~~~~~~~~~~~
+
+*Added 26.3-5.2.0*
+
+Constants and functions defined in ``scripts.json`` can be used by name in any script: ``def.APPARITION_CHANCE``, ``def.isFairDay()``. A piece of script used
+in many rules is then written once, and a modpack can change it everywhere by redefining one name. Dynamic Surroundings' own rules use them; the crickets
+in the lush desert rule above are written ``def.isMildNight()`` there. Biome selectors use the biome functions, and every other script the conditions
+functions; both use the constants. See :doc:`../schemas/scripts`.
+
 Script Syntax
 -------------
 

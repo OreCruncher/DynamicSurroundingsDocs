@@ -47,7 +47,9 @@ The schema for a sound factory entry is as follows:
         - The volume scale to apply to the sound when playing. The value can either be a float, or a range with min/max (see below). Default is ``1.0``.
     *   - pitch
         - FloatProvider
-        - The pitch at which to play the sound. The value can either be a float, or a range with min/max (see below). Default is ``1.0``.
+        - The pitch at which to play the sound. The value can either be a float, or a range with min/max (see below). Default is ``1.0``. *Since 26.3-5.2.0*, a
+          volume or pitch that isn't a number the game can use (such as ``-1e400``, too large to hold) is reported as an error in the log rather than giving the
+          sound a broken pitch.
     *   - category
         - String
         - The category to which the sound will belong when played. Default is ``AMBIENT``.

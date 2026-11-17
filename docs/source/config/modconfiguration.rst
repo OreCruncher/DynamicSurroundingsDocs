@@ -37,15 +37,16 @@ Presets add up. Each feature preset turns one kind of feature on or off, so appl
         - What it does
     *   - Vanilla+ (``vanillaPlus``)
         - Richer sound, vanilla looks: keeps ambience, remapped sounds, footstep accents, and waterfall sounds, and turns off combat feedback, weather and sky effects,
-          and world details.
+          world details, and world actors.
     *   - Atmosphere (``atmosphere``)
         - Turns on weather and sky effects: storms and their sounds, particle rain, snow and dust, after-rain drips, snow on sides, ripples on water, window
-          streaks and frost, ground fog, fog, dynamic clouds, auroras, and wind blowing particles.
+          streaks and frost, ground fog, fog, dynamic clouds, auroras, and wind blowing particles. On 26.3, also the world actors but apparitions: dust devils,
+          waterspouts, snowspouts, firespouts, and wisps.
     *   - World (``world``)
         - Turns on world details: waterfalls, flame jets, fireflies, steam, bubble columns, and breath. On 26.3, also rings on the water and beach waves.
     *   - RPG (``rpg``)
         - Turns on combat feedback: damage pop-offs, crit words, swing, bow, jump, and toolbar sounds, flames on burning mobs, death mist, footprints, flames on
-          skulls, and projectile particle trails. On 26.3, also tracked footprints and the target portrait.
+          skulls, and projectile particle trails. On 26.3, also tracked footprints, the target portrait, and apparitions.
     *   - Defaults (``defaults``)
         - Puts every feature the presets cover back as the mod comes, with the jump sound off.
 
@@ -91,9 +92,10 @@ This document is an array of Json entities with the form of:
         }
     ]
 
-By default a small handful of sounds can be found within the configuration file. These sounds are either marked for culling (such as animal sounds), or for volume control
-(in the case of Wither and Ender Dragon). This file can be modified manually in a text editor, or can be updated using the **Individual Sound Configuration** menu from within
-the game.
+By default a small handful of sounds can be found within the configuration file. These sounds are either marked for culling (such as animal sounds), for volume control
+(in the case of Wither and Ender Dragon), or blocked (the game's water ambience, which the mod's waterfall sounds replace). They are written only when the file doesn't exist yet,
+so removing one is remembered; the **Individual Sound Configuration** screen's Ctrl+Click on a sound's reset button puts it back (see :doc:`individual_sound_config`). This file
+can be modified manually in a text editor, or can be updated using the **Individual Sound Configuration** menu from within the game.
 
 .. list-table:: soundconfig.json Properties
     :widths: auto
@@ -633,7 +635,8 @@ fireflyOptions
     :default: ``true``
     :no-contents-entry:
 
-    Enables the firefly effect around flowers at night. (*Formerly* ``blockEffects.firefliesEnabled``)
+    Enables the firefly effect around flowers at night, and (*since 26.3-5.2.0*) the fireflies of firefly bushes in place of Minecraft's.
+    (*Formerly* ``blockEffects.firefliesEnabled``)
 
 .. confval:: fireflyOptions.enableGlow
     :type: ``boolean``
@@ -702,7 +705,7 @@ entityEffects
         // Enable/disable rings spreading on the water where players and mobs fall in; follows the Water Ripple Style (Minecraft 26.3)
         // Default: true
         "enableSplashRings": true,
-        // Enable/disable rings spreading on the water from players and mobs bobbing, and from boats; follows the Water Ripple Style (Minecraft 26.3)
+        // Enable/disable rings spreading on the water from players and mobs bobbing, and from boats, with a boat's wake foam; follows the Water Ripple Style (Minecraft 26.3)
         // Default: true
         "enableBobbingRings": true,
         // The look of players' footprints
@@ -825,7 +828,7 @@ entityEffects
     :default: ``true``
     :no-contents-entry:
 
-    Rings spreading on the water from players and mobs moving or bobbing at the surface, and from boats. They follow :confval:`blockEffects.waterRippleStyle`. (*Added 26.3-5.1.0*)
+    Rings spreading on the water from players and mobs moving or bobbing at the surface, and from boats, with the foam of a boat's wake (*from 26.3-5.2.0*). They follow :confval:`blockEffects.waterRippleStyle`. (*Added 26.3-5.1.0*)
 
 .. confval:: entityEffects.footprintStyle
     :type: ``string``
@@ -1216,7 +1219,7 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
     :default: ``40``
     :no-contents-entry:
 
-    How far a storm eases off between its surges, as a percent of its peak. A storm's strength rises and falls every half minute or so; at 0 it holds steady. This value can be 0 - 100.
+    How far a storm eases off between its surges, as a percent of its peak. A storm's strength rises and falls every half minute or so; at 0 it holds steady. Once a thunderstorm's thunder has ended, the rain left behind only eases off. This value can be 0 - 100.
 
 .. confval:: weatherOptions.enableParticlePrecipitation
     :type: ``boolean``
@@ -1499,6 +1502,93 @@ auroraOptions
     :no-contents-entry:
 
     A bright moon lights the sky, and faint auroras are lost against it, as real ones are; bright ones still show. Strongest with a full moon high in the sky. (*Added 26.3-5.1.0*)
+
+worldActorOptions
++++++++++++++++++
+
+*Added 26.3-5.2.0*
+
+World actors are things that move through the world on their own, seen alike by every player in it. See `World Actors <../features.html#world-actors>`_.
+
+.. code-block:: JSON
+
+    {
+      // Configuration options for world actors: dust devils and the like
+      "worldActorOptions": {
+        // Enable/disable world actors: things that move through the world on their own, such as dust devils, seen alike by everyone nearby
+        // Default: true
+        "enableWorldActors": true,
+        // Enable/disable dust devils: whirls of dust crossing deserts, badlands and savannas on clear days
+        // Default: true
+        "enableDustDevils": true,
+        // Enable/disable waterspouts: funnels of cloud over open sea, rare in fair weather and more often in storms
+        // Default: true
+        "enableWaterspouts": true,
+        // Enable/disable snowspouts: whirls of powder snow crossing snowy plains and frozen lakes on clear days
+        // Default: true
+        "enableSnowspouts": true,
+        // Enable/disable firespouts: whirls of fire over the Nether's lava lakes, lighting what is around them
+        // Default: true
+        "enableFirespouts": true,
+        // Enable/disable wisps: pale lights over marshes at night, and soul-fire lights over soul sand valleys, that go out as you come near
+        // Default: true
+        "enableWisps": true,
+        // Enable/disable apparitions: a pale, translucent figure that wanders dark forests and swamps at night, turning to watch you, and fades away as you come near. Off while scary content is off
+        // Default: true
+        "enableApparitions": true
+      }
+    }
+
+.. confval:: worldActorOptions.enableWorldActors
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Enables world actors. Turned off, none of the kinds below appear, whatever their own settings.
+
+.. confval:: worldActorOptions.enableDustDevils
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Enables dust devils: whirls of dust crossing deserts, badlands and savannas on clear days.
+
+.. confval:: worldActorOptions.enableWaterspouts
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Enables waterspouts: funnels reaching from the sea to the clouds, rare in fair weather and more often in storms.
+
+.. confval:: worldActorOptions.enableSnowspouts
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Enables snowspouts: whirls of powder snow crossing snowy plains and frozen lakes on clear days.
+
+.. confval:: worldActorOptions.enableFirespouts
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Enables firespouts: whirls of fire over the Nether's lava lakes, lighting what is around them.
+
+.. confval:: worldActorOptions.enableWisps
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Enables wisps: pale lights over marshes at night, and soul-fire lights over soul sand valleys, that go out as you come near.
+
+.. confval:: worldActorOptions.enableApparitions
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Enables apparitions: pale figures in a villager's shape that wander dark forests and swamps at night, and, less often, the Nether's soul sand valleys,
+    turning to watch you, and fade away as you come near. They are scary content, so they stay off while :confval:`scaryContent.allowScaryContent` is off, and are not drawn while a shader pack is in use. Set by the
+    RPG preset.
 
 musicManagerOptions
 +++++++++++++++++++

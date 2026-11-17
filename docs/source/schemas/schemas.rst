@@ -11,6 +11,7 @@ File Schemas
     blocks
     dimensions
     presets
+    scripts
 
 .. seealso::
 

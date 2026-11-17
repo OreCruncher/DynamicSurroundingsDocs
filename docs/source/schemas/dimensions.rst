@@ -21,7 +21,8 @@ Dynamic Surroundings to not make sense. Such dimensions could include mining dim
         "particleWeather": null,
         "simulateWind": null,
         "groundFog": null,
-        "dynamicClouds": null
+        "dynamicClouds": null,
+        "worldActors": null
     }
 
 .. list-table:: Dimension Configuration
@@ -65,6 +66,9 @@ Dynamic Surroundings to not make sense. Such dimensions could include mining dim
     *   - dynamicClouds
         - Boolean
         - Indicates if Dynamic Surroundings' clouds should be drawn in place of the dimension's own. Default is ``true`` for dimensions where Minecraft draws clouds with its own rendering (such as the Overworld), and ``false`` for dimensions without clouds (the Nether and End) or that draw their own, so that modded clouds are not hidden. (*Added 1.21.1-0.4.8*)
+    *   - worldActors
+        - Boolean
+        - Indicates if world actors (dust devils, wisps and the like) can appear in the dimension, in the biomes that give them. Default is ``true`` for dimensions that have sky light, ``false`` otherwise; Dynamic Surroundings turns them on for the Nether, for its firespouts, soul-fire wisps and apparitions. See :doc:`biomes`. (*Added 26.3-5.2.0*)
 
 Multiple rules can be defined for the same dimension, such as from different mods or resource packs. A rule only changes the properties it specifies, so a property that is left out
 does not undo a value set by another rule. If more than one rule sets the same property, the last one loaded is used.
@@ -79,7 +83,8 @@ The following is an example of the rules Dynamic Surroundings provides for the N
             "seaLevel": 0,
             "alwaysOutside": true,
             "simulateWind": false,
-            "groundFog": false
+            "groundFog": false,
+            "worldActors": true
         },
         {
             "dimId": "minecraft:the_end",

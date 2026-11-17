@@ -266,6 +266,20 @@ The functions in this namespace provide support for common things that a script 
     :return: ``true`` if ``value`` is between ``min`` and ``max``, inclusive.
     :rtype: Boolean
 
+.. js:function:: lib.smoothStep(Double from, Double to, Double x)
+
+    A smooth 0-to-1 ramp: 0 at or below ``from``, 1 at or above ``to``, and an S-curve between. With ``to`` below ``from`` it falls
+    instead. For blending one sound into another, as in a loop's ``volume`` (see :doc:`../concepts/acoustic`). (*Added 26.3-5.2.0*)
+
+    :param from: Where the ramp starts
+    :type from: Double
+    :param to: Where the ramp ends
+    :type to: Double
+    :param x: The value to place on the ramp, such as ``player.getY()``
+    :type x: Double
+    :return: A value from 0 to 1. ``lib.smoothStep(-4, 4, 0)`` is ``0.5``.
+    :rtype: Double
+
 .. js:function:: lib.isModLoaded(String modId)
 
     Indicates whether the specified mod is loaded. Use :js:func:`platform.isModLoaded` instead. (*Removed 1.21.1-0.4.3*)

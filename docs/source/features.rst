@@ -16,6 +16,11 @@ Each biome has its own atmosphere: wind over mountains and deserts, birds and in
 Sounds from the biomes around the player are blended by how much of the area each covers, so moving between biomes changes the sound gradually. Windy biome
 sounds rise and fall with the simulated wind. Minecraft biomes and many modded biomes are supported.
 
+*Since 26.3-5.2.0*, many of the sounds are new or remade: rain, thunder, wind, wolves, whales, owls, loons, seagulls, the nightingale, the eagle, the
+dust storm, the forest, jungle and cave ambiences and more, with new ones such as a medium rain, right and minke whales, a seagull flock, and a deeper
+drone below y 0 that blends with the cave's as the player goes down. Sparse forests and sparse or swampy jungles have ambiences of their own. Bird and
+animal calls vary a little in pitch each time they play.
+
 * :confval:`soundOptions.ambientVolumeScaling` adjusts the volume of these sounds.
 * :confval:`scaryContent.allowScaryContent` turns off sounds that may frighten younger players, such as wolves and monster growls and the heartbeat at low health, as well as the lightning.
 
@@ -76,6 +81,11 @@ Item Sounds
 Swinging a sword or axe, drawing a bow, and switching items on the hotbar each make a sound fitting the item.
 
 * :confval:`entityEffects.enableSwingEffect`, :confval:`entityEffects.enableBowPull`, and :confval:`entityEffects.enablePlayerToolbarEffect` control these.
+
+Which sound an item gets comes from item tags (see :doc:`packs/tagging`). *Since 26.3-5.2.0*, a modded tool or weapon that no tag names is known by what it
+does instead: drawn like a bow or a crossbow, raised like a shield, thrust like a spear or trident, what its tool mines (an axe's blocks, a pickaxe's, a shovel's
+or a hoe's), or whether it deals damage as a weapon. Such an item gets the fitting equip and swing sounds without a pack having to tag it. Pickaxes have an
+item class of their own, sounding as axes do for now.
 
 Arrows fired from a bow, by players and skeletons, are heard with the bowstring's release in place of Minecraft's sound (*back from older versions in
 1.21.1-0.4.8*); :confval:`soundOptions.remapSounds` turns it off along with the other remapped sounds.
@@ -159,7 +169,7 @@ Clouds
 *Added 1.21.1-0.4.8, experimental*
 
 Blocky clouds that change with the weather take the place of Minecraft's. On fair days, scattered clouds build up into stepped towers through the afternoon
-and flatten out at night, with thin streaks high above; some days are cloudier than others. They are cloudier over wet biomes than dry ones, so they build
+and flatten out at night, rounded underneath, with thin streaks high above; some days are cloudier than others. They are cloudier over wet biomes than dry ones, so they build
 over jungles and swamps and thin out over deserts as they drift. A storm closes them into a low deck that lowers and thickens with its strength, darker
 underneath the thicker it is, and a thunderstorm's towers rise far above it. Lightning lights them from inside (see `Lightning`_).
 
@@ -197,6 +207,9 @@ Fog
 
 The sky fog changes with the time of day, the biome, and the weather: morning fog that burns off as the day goes on, thicker fog in foggy biomes, and fog
 during rain and snow. See :confval:`fogOptions.enableFogEffects`.
+
+With a mod that draws terrain past the render distance (*since 26.3-5.2.0*), the fog reaches out over that terrain and closes in smoothly from the far
+horizon as it thickens. Before, a dust storm could pull the view in from the horizon to about 230 blocks all at once.
 
 Auroras
 ~~~~~~~
@@ -248,6 +261,9 @@ Fireflies
 
 Fireflies blink around flowers at night, with a soft glow that lights up the plants around them. See :confval:`fireflyOptions.enableFireflies`.
 
+*Since 26.3-5.2.0*, firefly bushes give Dynamic Surroundings' fireflies in place of Minecraft's: they wink with a halo and a light, and between flashes stay a
+small dot, drawn with Minecraft's own firefly texture (a resource pack's is used), that takes the light's color as it flashes.
+
 Water Ripples and Bubbles
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -262,7 +278,7 @@ Rings and Wakes
 Rings spread on the water where players and mobs fall in, bigger for taller falls and bigger bodies. Moving through the water leaves rings that open out behind, and
 players and mobs make a ring as they bob at the surface. A boat sitting in the water makes one every couple of seconds, and a boat under way sheds foam that coasts out,
 slows and fades. See :confval:`entityEffects.enableSplashRings` and :confval:`entityEffects.enableBobbingRings`; rings follow :confval:`blockEffects.waterRippleStyle`,
-and a boat's foam follows :confval:`waterfallOptions.enableFroth`.
+and a boat's foam comes with :confval:`entityEffects.enableBobbingRings` (*from 26.3-5.2.0; before, it followed* :confval:`waterfallOptions.enableFroth`).
 
 Beach Waves
 ~~~~~~~~~~~
@@ -272,6 +288,37 @@ Beach Waves
 Foam rolls in over the water and up the shore of oceans and large lakes in a steady rhythm, rippling along the shore, then back. In a storm the waves are closer
 together and the foam is thicker, with some of it running further up the shore. See
 :confval:`blockEffects.enableBeachWaves`.
+
+World Actors
+------------
+
+*Added 26.3-5.2.0*
+
+World actors are things that move through the world on their own for a while. Every player in a world sees the same ones in the same places: where and when
+one starts, and its whole path, come from the world's seed and the time, so one met part way through its life is where everyone else sees it. One left behind
+starts again, where it would be by then, when the player comes back.
+
+* **Dust devils** cross deserts, badlands and savannas on clear days: dust whirling up a swaying funnel in the color of the ground, lifting sand and dry plants.
+  Water or a wall breaks one up. See :confval:`worldActorOptions.enableDustDevils`.
+* **Waterspouts** reach from the sea to the clouds over oceans that aren't cold, more often in a storm, with spray at the foot and seagrass and kelp torn up
+  from shallow water. Coming ashore or onto ice breaks one up. See :confval:`worldActorOptions.enableWaterspouts`.
+* **Snowspouts** whirl powder snow over snowy plains and frozen lakes on clear days. See :confval:`worldActorOptions.enableSnowspouts`.
+* **Firespouts** whirl tongues of flame up from the Nether's lava lakes, with smoke, sparks and a roar of fire, lighting what is around them. See
+  :confval:`worldActorOptions.enableFirespouts`.
+* **Wisps** are pale lights drifting low over marshes and swamps at night, going out as you come near and showing again farther off. Turquoise soul-fire wisps
+  haunt soul sand valleys and other spooky Nether biomes at any time, as the Nether has no night; there they appear within about 64 blocks, on the floor
+  nearest the player's height, where its cliffs and pillars don't hide them. See :confval:`worldActorOptions.enableWisps`.
+* **Apparitions** are pale, see-through figures in a villager's shape, fading away below the waist, that glide between their haunts in dark forests and pale
+  gardens at night, now and then in a swamp, and, less often, in the Nether's soul sand valleys, where there is no night to wait for, finding their way
+  around trees and walls. Each is dressed as a villager of the biome it started in and of a
+  profession (a farmer's straw hat, a librarian's), turns its head to watch you, and fades away as you come near, to show again farther off. Sometimes two or
+  three wander together, and they are three times as common in the week either side of Halloween. They are silent, are scary content (off while
+  :confval:`scaryContent.allowScaryContent` is off), and are not drawn while a shader pack is in use. See :confval:`worldActorOptions.enableApparitions`.
+
+:confval:`worldActorOptions.enableWorldActors` turns them all off. The Atmosphere and Defaults presets turn them on and Vanilla+ turns them off; apparitions
+are set by the RPG preset rather than Atmosphere. ``/dsactor`` lists those about and summons one ahead of the player (see :doc:`commands/commands`).
+Modpacks give them to biomes with ``actors`` in ``biomes.json`` (see :doc:`schemas/biomes`) and to dimensions with ``worldActors`` in ``dimensions.json``
+(see :doc:`schemas/dimensions`).
 
 Player and Entity Effects
 -------------------------
@@ -394,6 +441,8 @@ Other
 * **Seasons**: with Serene Seasons installed, the season changes temperature dependent effects such as frost breath and biome sounds, and is available to scripts.
 * **Vanilla servers**: Dynamic Surroundings works when connected to a Vanilla server, as everything it does is on the client.
 * **Sound credits**: the *Sound Credit* button in Minecraft's *Music & Sounds* options lists credit and license information for the mod's sounds.
+  *Since 26.3-5.2.0*, every sound has a known source and license, and all of them allow commercial use, so videos and streams with the mod's sounds can be
+  monetized as long as the credits are given (some are CC BY, which asks for a credit). The full list is the mod's ``CREDITS.md``.
 * **Diagnostic overlay**: bind the *Diagnostic Overlay* key (under *Dynamic Surroundings* in the controls) to show information about the player's biome and the
   effects around them, without crowding Minecraft's F3 screen. With Simple Voice Chat installed, it also shows whether voices are processed and how many are
   playing.

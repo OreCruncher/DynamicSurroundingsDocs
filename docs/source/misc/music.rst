@@ -99,4 +99,5 @@ The ``/dsmm`` commands control the music manager. They require ``replaceMusicMan
 * ``/dsmm reset`` stops the current music and resets the timers so that another selection will be made in a few seconds. This is useful during pack development, and can also be used
   during game play to change the current music.
 * ``/dsmm pause`` stops the current music and prevents more from playing until ``/dsmm unpause`` or ``/dsmm reset``.
-* ``/dsmm whatsplaying`` reports the music that is playing, with its title and author if they are defined.
+* ``/dsmm whatsplaying`` reports the music that is playing, with its title and author if they are defined. *Since 26.3-5.2.0*, Minecraft's own tracks are
+  named as the game's "now playing" message names them, such as "C418 - Sweden", in the player's language.

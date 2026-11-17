@@ -25,7 +25,8 @@ The schema for a rule entry is as follows:
         "groundFog": null,
         "additionalSoundChance": null,
         "moodSoundChance": null,
-        "acoustics": [ ]
+        "acoustics": [ ],
+        "actors": [ ]
     }
 
 .. list-table:: Biome Configuration
@@ -75,6 +76,9 @@ The schema for a rule entry is as follows:
     *   - acoustics
         - Acoustic Array
         - A Json array of acoustic definitions for the biome. Default is ``null``. See :doc:`../concepts/acoustic`.
+    *   - actors
+        - Actor Array
+        - The world actors the biome gives, such as dust devils. Default is none. See `World Actors`_ below. (*Added 26.3-5.2.0*)
 
 As mentioned above, the chance related properties are actually scripts. These scripts have to evaluate to a double value in the range of 0.0 - 1.0. Each tick Dynamic Surroundings will generate a
 random double value in the range of 0.0 - 1.0. If this value is less than or equal to the chance value, the effect will be applied.
@@ -105,6 +109,10 @@ Example Biome Selectors
 
 Because these selectors are applied during configuration, the only function namespaces available are ``biome``, ``lib``, ``math``, and ``platform``. Note that this only applies to biome selectors - chance
 calculations and acoustic filtering can utilize in-game state function namespaces.
+
+*Since 26.3-5.2.0*, selectors can also use the constants and biome functions defined in ``scripts.json``, such as ``def.isHaunted()`` or
+``def.isOpenLand() && !(SNOWY || JUNGLE || HOT || BEACH)``, and conditions and chances can use its constants and conditions functions, such as
+``def.isFairDay()``. Dynamic Surroundings' own rules use them to keep repeated parts in one place. See :doc:`scripts`.
 
 Two selectors name synthetic biomes rather than real ones: ``@player`` holds sounds that follow the player wherever they are, such as the stomach grumbling when
 hungry and the heartbeat at low health, and ``@village`` holds the sounds of a village (roosters, anvils, dogs). Their sounds play in addition to those of the
@@ -160,3 +168,63 @@ This rule clears any sounds that may have been assigned to The End biome or The 
 
 This rule will clear any Dynamic Surroundings configured fog color for all biomes. The new value will be the color defined by Minecraft or any other data pack that defines the biome.
 This setting is only available for versions 1.21.1-0.4.3+.
+
+World Actors
+------------
+
+*Added 26.3-5.2.0*
+
+A rule's ``actors`` list gives its biomes world actors (see `World Actors <../features.html#world-actors>`_). Each entry is:
+
+.. code-block:: JSON
+
+    {
+        "actor": "dsurround:dust_devil",
+        "conditions": "true",
+        "chance": 0.03
+    }
+
+.. list-table:: Actor Entry
+    :widths: auto
+    :align: center
+    :header-rows: 1
+
+    *   - Property
+        - Value Type
+        - Comment
+    *   - actor
+        - ResourceLocation
+        - Which kind: ``dsurround:dust_devil``, ``dsurround:waterspout``, ``dsurround:snowspout``, ``dsurround:firespout``, ``dsurround:wisp``, or
+          ``dsurround:apparition``. One Dynamic Surroundings doesn't know is left out, with a warning in the log. Required.
+    *   - conditions
+        - String
+        - A script saying when one can appear, such as ``weather.isNotRaining() && diurnal.isDay()``. Default is ``true``.
+    *   - chance
+        - Number or String
+        - The chance, 0 to 1, of one starting in a stretch of the biome (128 blocks square) in a minute. A number, or a script giving one, for a chance that changes
+          with the weather (``"weather.isRaining() ? 0.06 : 0.01"``). Default is ``0.03``. ``0`` takes away an actor an earlier rule gave.
+
+A later rule's entry for the same actor replaces an earlier one's, so a modpack can change a chance, or remove an actor with a chance of ``0``.
+
+Every player in a world sees the same actors, as where and when each starts comes from the world's seed and the time. The conditions are checked where the player
+is, as a biome's sounds are: the weather and the time of day are the same for everyone, but a condition on the player's own state (their health, say) would have
+players disagree about what is there, so keep conditions to the world. Each kind also has its own needs: a dust devil starts only on ground it can lift dust from,
+a waterspout only on open water, a firespout only on open lava. Dimensions can turn them off with ``worldActors`` in ``dimensions.json`` (see :doc:`dimensions`).
+
+.. code-block:: JSON
+
+    {
+        "biomeSelector": "def.isHaunted()",
+        "_comment": "Apparitions wander dark forests and pale gardens at night (Scary Content), more often around Halloween (scripts.json)",
+        "actors": [
+            {
+                "actor": "dsurround:apparition",
+                "conditions": "diurnal.isNight()",
+                "chance": "def.APPARITION_CHANCE * def.halloweenFactor()"
+            }
+        ]
+    }
+
+This is the rule Dynamic Surroundings uses for apparitions, with its pieces defined in ``scripts.json`` (see :doc:`scripts`). A later rule gives the spooky
+Nether biomes (``def.isHaunted() && NETHER``, the soul sand valley) apparitions and soul-fire wisps of their own, with no ``conditions``: the Nether has no
+night, so ``diurnal.isNight()`` is never true there, and a Nether rule that waits for it gives nothing.

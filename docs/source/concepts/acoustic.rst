@@ -12,7 +12,8 @@ definition has the following schema:
         "factory": "sound factory ID",
         "conditions": "true",
         "weight": 10,
-        "type": "loop"
+        "type": "loop",
+        "volume": "1"
     }
 
 .. list-table:: Acoustic Configuration
@@ -36,6 +37,11 @@ definition has the following schema:
     *   - type
         - String
         - The type of acoustic the entry represents. Possible values are ``loop``, ``mood``, ``music``, and ``addition``. Default is ``loop``.
+    *   - volume
+        - String
+        - For a ``loop`` only: a script giving the loop's volume, from 0 to 1, worked out again each time the loops are gathered (5 times a second), so it
+          can follow the player. It scales the loop's share of the sound, so a loop can fade in or out, by height for example. A result that isn't a number
+          silences the loop. Default is ``1``. See :ref:`blending-loops` below. (*Added 26.3-5.2.0*)
 
 .. list-table:: Acoustic types
     :widths: auto
@@ -130,3 +136,31 @@ For music, here is an example from the ``Dynamic Surroundings - Seasons`` resour
     }
 
 This configuration adds music to overworld forest and plains biomes. There are 4 different acoustics, one for each season.
+
+.. _blending-loops:
+
+Blending loops
+--------------
+
+*Added 26.3-5.2.0*
+
+A loop's ``volume`` can bring it in and out as the player moves, so two loops can blend into each other. Underground, Dynamic Surroundings plays a cave
+drone above y 0 and a deeper one below it, crossing over between y -4 and 4:
+
+.. code-block:: JSON
+
+    "acoustics": [
+      {
+        "factory": "biome.underground",
+        "conditions": "state.isInside()",
+        "volume": "math.sqrt(lib.smoothStep(-4, 4, player.getY()))"
+      },
+      {
+        "factory": "biome.underground.deep",
+        "conditions": "state.isInside()",
+        "volume": "math.sqrt(1 - lib.smoothStep(-4, 4, player.getY()))"
+      }
+    ]
+
+:js:func:`lib.smoothStep` gives the share of each, and the square roots keep the loudness even through the crossover: two different sounds at half volume
+each sound quieter than one at full, while at about 0.7 each they add up to the same loudness.

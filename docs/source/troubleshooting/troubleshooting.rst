@@ -28,15 +28,16 @@ A Feature Is On but Not Working
 -------------------------------
 
 The most common cause is a shader pack. While one is in use, particle rain and snow, dust storms, ground fog, window frost, auroras, dynamic clouds, footprints, the
-flames on burning mobs, and the light cast by fireflies and flame jets are all turned off, whatever the configuration says. Nothing appears in the log or in
-``/dsconflicts`` when this happens. See `Shader Packs <../installation.html#shader-packs>`_.
+flames on burning mobs, the light cast by fireflies and flame jets, and apparitions are all turned off, whatever the configuration says. *Since 26.3-5.2.0*,
+``/dsconflicts`` lists them while a shader pack is in use; nothing appears in the log. See `Shader Packs <../installation.html#shader-packs>`_.
 
 Before opening an issue:
 
 #. Turn the shader pack off in Iris's *Shader Packs* screen and look again. Clearing the selected pack is enough; Iris can stay installed.
 #. If the feature comes back, that is the shader pack, and it isn't a bug. Clouds missing altogether are a matter for the shader pack's own settings, as it draws
    Minecraft's clouds in place of the dynamic ones.
-#. If the feature is still missing, run ``/dsconflicts``, as another mod may have replaced it.
+#. If the feature is still missing, run ``/dsconflicts``, as another mod may have replaced it (and, with a shader pack still in use, it says which
+   effects the pack keeps off).
 #. If it is still missing after that, open an issue, and say that it happens with no shader pack in use.
 
 Particles Drawn as Squares

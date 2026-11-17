@@ -38,12 +38,48 @@ Searches ignore case. The search text can also be a regular expression (ex, ``^m
     *   - Volume slider
         - Scaling factor to apply to the volume when playing the sound. Value can be between 0% and 400%, with 100% being normal volume. At 0% the slider reads **OFF**, which effectively blocks the sound,
           and 400% will scale the volume 4 times.
+    *   - Reset (counterclockwise arrow)
+        - Puts the sound's handling and volume back to what they were when the screen was opened. Hold **Ctrl** while clicking to put them back to the mod's defaults
+          instead; the arrow shows a bar under it while **Ctrl** is held. See *Resetting a Sound* below. (*Added 26.3-5.2.0*)
 
 The **Play** buttons are only shown when the game can be paused, such as in single player or from the main menu. While the screen is open with **Play** buttons shown, music is paused and other
 sounds are stopped; music resumes when the screen is closed.
 
 Click **Done** to save the changes, or **Cancel** (or press Escape) to discard them. The data for the sound configuration will be stored in the ``soundconfig.json`` file in Dynamic Surrounding's config folder.
-Only sounds with settings that differ from the defaults are saved. See :doc:`modconfiguration` for more information.
+Only sounds with settings that differ from **Default** at 100% are saved. See :doc:`modconfiguration` for more information.
+
+Resetting a Sound
+-----------------
+
+The reset button at the end of each row undoes changes to that sound, one row at a time. It is grayed out while there is nothing to put back.
+
+* **Click**: the sound's handling and volume go back to what they were when the screen was opened, before any changes made since.
+* **Ctrl+Click**: the sound goes back to the mod's default for it. While **Ctrl** is held, every row's button shows the arrow with a bar under it, and only the rows that
+  differ from their default can be clicked, so holding **Ctrl** also shows at a glance which sounds have been changed from the defaults.
+
+For most sounds the default is **Default** at 100%. Dynamic Surroundings ships its own settings for a few:
+
+.. list-table:: Default Sound Settings
+    :widths: auto
+    :align: center
+    :header-rows: 1
+
+    *   - Sound
+        - Default
+    *   - ``minecraft:entity.sheep.ambient``, ``minecraft:entity.chicken.ambient``, ``minecraft:entity.cow.ambient``, ``minecraft:entity.pig.ambient``, ``minecraft:entity.llama.ambient``
+        - **Cull** at 100%
+    *   - ``minecraft:entity.wither.spawn``, ``minecraft:entity.wither.death``, ``minecraft:entity.ender_dragon.death``
+        - **Cull** at 10%
+    *   - ``minecraft:block.water.ambient``
+        - **Block** at 100%, as Dynamic Surroundings plays its own waterfall sounds
+
+These are the settings written to ``soundconfig.json`` the first time the game runs with Dynamic Surroundings. Setting one of these sounds back to **Default** at 100% (with the
+handling button and slider, or a plain reset) is remembered: the file keeps no entry for it, and the mod doesn't put its default back. Ctrl+Click is the way back to it from
+within the game.
+
+.. note::
+
+    A modpack that ships its own ``soundconfig.json`` changes what the player starts with, but not what Ctrl+Click goes back to, which is always the mod's own defaults above.
 
 Sound Handling States
 ---------------------

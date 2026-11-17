@@ -123,6 +123,9 @@ Block Tags
         - Blocks that show damp spots where particle rain lands, such as dirt, sand, snow, wool, and hay. (*Added 1.21.1-0.4.7; snow added 1.21.1-0.4.8*)
     *   - ``dsurround:effects/dust_sources``
         - Blocks that dust storms pick up dust from. The dust takes the color of the block. (*Added 1.21.1-0.4.7*)
+    *   - ``dsurround:effects/fog_canopy``
+        - Canopies that ground fog lies under rather than on top of, as it does under trees: leaves, huge mushroom caps, and Biomes O' Plenty's giant
+          flower petals, glowshroom and toadstool blocks. Add another mod's canopy blocks here if its mist hangs on top of them. (*Added 26.3-5.2.0*)
     *   - ``dsurround:effects/windows``
         - Windows: blocks that particle rain runs down the sides of in streaks, such as glass blocks and panes. (*Added 1.21.1-0.4.7*)
     *   - ``dsurround:effects/frosted_windows``
@@ -138,6 +141,10 @@ Block Tags
     *   - ``dsurround:effects/frog_croaks``
         - Blocks where frogs croak now and then, such as lily pads, including those of Biomes O' Plenty, Twilight Forest, Oh The Biomes We've Gone, and Regions
           Unexplored. More often at night, and not while the player is inside or when it is cold enough for water to freeze. (*Added 1.21.1-0.4.8*)
+
+Dynamic Surroundings ships these tags for Minecraft's blocks, and for blocks of mods it knows. *Since 26.3-5.2.0* that includes the plants and other
+blocks added to Minecraft since 1.21.1 (new plants rustle and crunch underfoot, wool slabs and leaf litter soak up rain), and blocks from Biomes O' Plenty,
+BetterEnd, BetterNether, Ecologics, Promenade, Terrestria, Wilder Wild, and Enderscape. A mod's entries are only read when that mod is installed.
 
 Sound Occlusion and Reflectance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -238,6 +245,12 @@ Item Tags
 The item tags tell Dynamic Surroundings what kind of item something is, which determines the sound played when it is selected on the hotbar or swung. An item should
 only be in one of these tags; if it is in more than one, the first in the table below is used.
 
+*Since 26.3-5.2.0*, an item in none of these tags is known by what it does, from the components every item carries: used like a bow, a crossbow, a shield,
+a spear or a trident; drunk with a potion's contents; carrying arrows to fire; what its tool mines (an axe's blocks, a pickaxe's, a shovel's or a hoe's);
+or dealing damage as a weapon, which makes it a sword. So most modded tools and weapons get the right sounds without being tagged. A tag still comes first,
+so a pack can put any item where it likes, and only a tag makes an item a book. Items in the ``c:tools/mining_tool`` (or ``c:tools/mining_tools``) convention
+tag that nothing else claims are treated as tools.
+
 .. note::
 
     Before 1.21.1-0.4.3 these tags had plural names, such as ``dsurround:effects/axes``. The old names still work, but new configuration should use the names below.
@@ -251,6 +264,8 @@ only be in one of these tags; if it is in more than one, the first in the table 
         - Items
     *   - ``dsurround:effects/is_axe``
         - Axes
+    *   - ``dsurround:effects/is_pickaxe``
+        - Pickaxes. They sound as axes do for now. (*Added 26.3-5.2.0*)
     *   - ``dsurround:effects/is_book``
         - Books
     *   - ``dsurround:effects/is_bow``

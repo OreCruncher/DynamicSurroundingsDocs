@@ -152,9 +152,11 @@ is in use, the effects that draw with Dynamic Surroundings' own shaders are not 
 snow, dust storms, ground fog, window frost, auroras, and the light cast by fireflies and flame jets. Burning mobs keep Minecraft's fire, and no footprints are left,
 tracked footprints included (*1.21.1-0.4.8*). Minecraft's own clouds are drawn in place of the dynamic clouds; how they look, and whether they show at all, is then
 up to the shader pack and its settings. On Minecraft 1.21.1, Minecraft's own lightning bolts are drawn in place of the branching lightning (*1.21.1-0.4.8*); from
-1.21.11 the branching lightning is drawn, with the shader pack's look (*1.21.11-5.0.0*). Neither aurora style is shown.
+1.21.11 the branching lightning is drawn, with the shader pack's look (*1.21.11-5.0.0*). Neither aurora style is shown, and no apparitions appear
+(*26.3-5.2.0*).
 
-This is on purpose, and these effects stay off however they are set in the configuration. ``/dsconflicts`` doesn't list them, as a shader pack isn't a mod.
+This is on purpose, and these effects stay off however they are set in the configuration. *Since 26.3-5.2.0*, ``/dsconflicts`` lists the ones switched on in
+the configuration while a shader pack is in use; before, it didn't, as a shader pack isn't a mod.
 
 Why shader packs do this: Minecraft draws a frame as a fixed sequence of passes, and these effects hook into that sequence with shaders of their own. A shader pack
 doesn't add to the sequence, it replaces it with its own, built around the kinds of things it knows about, such as terrain, entities and particles. Anything drawn
