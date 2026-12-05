@@ -21,7 +21,7 @@ dust storm, the forest, jungle and cave ambiences and more, with new ones such a
 drone below y 0 that blends with the cave's as the player goes down. Sparse forests and sparse or swampy jungles have ambiences of their own. Bird and
 animal calls vary a little in pitch each time they play.
 
-* :confval:`soundOptions.ambientVolumeScaling` adjusts the volume of these sounds.
+* The *Biomes* and *Animals* sliders adjust the volume of these sounds (see `Category Volumes`_).
 * :confval:`scaryContent.allowScaryContent` turns off sounds that may frighten younger players, such as wolves and monster growls and the heartbeat at low health, as well as the lightning.
 
 Resource pack authors can add or change biome sounds; see :doc:`schemas/biomes`.
@@ -53,8 +53,8 @@ does not. Optionally, sounds behind blocks can be muffled.
 * :confval:`enhancedSounds.enableEnhancedSounds` turns the feature on or off.
 * :confval:`enhancedSounds.enableOcclusionProcessing` turns on muffling of sounds behind blocks. It is off by default as it takes more processing.
 
-*Voice chat added 1.21.1-0.4.7, experimental*: with `Simple Voice Chat <https://modrinth.com/plugin/simple-voice-chat>`_ installed, the voices of nearby players are processed
-the same way, so a player talking in a cave echoes and, with occlusion on, a player behind a wall sounds muffled. Group chat, which is not positional, plays as it is.
+*Voice chat added 1.21.1-0.4.7, experimental*: with `Simple Voice Chat <https://modrinth.com/plugin/simple-voice-chat>`_ installed, or `Plasmo Voice <https://modrinth.com/plugin/plasmo-voice>`_
+(*added 26.3-5.3.0*, see :doc:`mods/plasmovoice`), the voices of nearby players are processed the same way, so a player talking in a cave echoes and, with occlusion on, a player behind a wall sounds muffled. Group chat, which is not positional, plays as it is.
 
 * :confval:`enhancedSounds.enableVoiceChatProcessing` turns this on or off.
 * :confval:`diagnostics.voiceChatHearSelf` plays your own voice back to you, for hearing the effect without a second player.
@@ -65,12 +65,18 @@ Footsteps and Movement
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Step sounds are replaced with more varied ones based on the block being walked on, for the player as well as other players and humanoid mobs. On top of the
-step sound, extra sounds are added: armor rattling, splashes when walking in the rain or on lily pads, squeaking wooden floors, and rustling when walking
-through tall grass, flowers, and crops.
+step sound, extra sounds are added: armor rattling, wet steps in the rain that sound like the ground (a squelch on muddy grass, a wet slap on stone),
+splashes on lily pads and through water as deep as it is over the feet, squeaking wooden floors, and rustling when walking through tall grass, flowers,
+and crops.
 
 * :confval:`soundOptions.remapSounds` controls the replacement step sounds.
 * :confval:`footstepAccents.enableAccents` controls the extra sounds, with a setting for each kind.
 * :confval:`entityEffects.enableBrushStepEffect` controls the rustling through plants.
+
+*Since 26.3-5.3.0*, armor sounds like what it is made of. Each piece belongs to a family, leather, chain, plate, crystal, or heavy, which gives the rattle
+of its wearer's steps, the sound when it is selected on the hotbar, and the sound when it is swung. Modded armor is sorted by its tag, or else by the equip
+sound it uses, so a mod's bronze plate that equips with the iron sound sounds like iron with nothing to configure (see :doc:`packs/tagging`). Armor in no
+family, such as an elytra, keeps its own equip sound. The families use Minecraft's armor sounds for now.
 
 For more detailed footstep sounds, Dynamic Surroundings works alongside the Presence Footsteps mod. With it installed, the wet surface accents and the rustling
 through plants are turned off, as its own footstep sounds take their place.
@@ -87,6 +93,9 @@ does instead: drawn like a bow or a crossbow, raised like a shield, thrust like 
 or a hoe's), or whether it deals damage as a weapon. Such an item gets the fitting equip and swing sounds without a pack having to tag it. Pickaxes have an
 item class of their own, sounding as axes do for now.
 
+*Since 26.3-5.3.0*, a piece of armor selected on the hotbar or swung plays its family's sound (see `Footsteps and Movement`_). ``/dsdump items`` lists each
+item's class, armor family, and sounds, with the reason for each (see :doc:`commands/commands`).
+
 Arrows fired from a bow, by players and skeletons, are heard with the bowstring's release in place of Minecraft's sound (*back from older versions in
 1.21.1-0.4.8*); :confval:`soundOptions.remapSounds` turns it off along with the other remapped sounds.
 
@@ -101,6 +110,27 @@ Individual Sound Control
 
 Any sound in the game can be blocked, culled (so many copies playing at once become one, useful around animal farms), or made louder or quieter. See
 :doc:`config/individual_sound_config`.
+
+Category Volumes
+~~~~~~~~~~~~~~~~
+
+*Added 26.3-5.3.0*. Four sliders, shown in gold beside Minecraft's own on its *Music & Sounds* screen, set groups of sounds Minecraft's sliders don't set
+apart, each from off to 400% on top of the sliders the sounds already play on: *Footsteps* (every footstep, Minecraft's, Dynamic Surroundings', and other
+mods'), *Biomes* (the biome ambience), *Animals* (the animal calls), and *Block Ambience* (waterfalls, dripping water, and other sounds blocks make). At off,
+those sounds aren't played at all. See :confval:`soundOptions.categoryVolumes.footsteps` and the settings after it; resource packs can add sounds to them
+(see :doc:`schemas/sounds`).
+
+Records
+~~~~~~~
+
+*Added 26.3-5.3.0*. While a jukebox plays a record nearby, Dynamic Surroundings' biome ambience, animal calls, and weather sounds drop to 30%, and music
+further, easing back once the record ends or the player walks away. See :confval:`soundOptions.recordDucking`.
+
+Glass Roofs
+~~~~~~~~~~~
+
+*Since 26.3-5.3.0*, under a glass roof or dome the biome is still heard, while the glass keeps out the rain and wind. Which blocks overhead count is set by
+tags (see :doc:`packs/tagging`).
 
 Music
 ~~~~~
@@ -126,16 +156,28 @@ For a while after the rain stops, water keeps dripping from the lowest leaves of
 Rain, snow, and dust blown in under an overhang drift a little way in, out of the wind, and fade, rather than stopping at the roof's edge; snowflakes that reach
 the ground beneath lie there, and rain splashes on a porch floor (*added 1.21.1-0.4.8*). Rain and snow also stop on top of blocks from other mods that
 Minecraft's own rain falls through, such as Mekanism's energy cube (*1.21.1-0.4.8*).
+
+.. _rain-on-surfaces:
+
+Rain sounds like what it falls on (*added 26.3-5.3.0*). On a tin roof it rings, on a skylight it ticks, on leaves it patters, and on a pond it plinks, from
+recordings of rain on each played in place of most of the rain there; soft ground such as grass, sand, and snow dulls it, wood makes it boxy, and lava and
+magma make it thin. Minecraft plays each rain sound on the block the rain lands on in a column near the player, and many overlap, so a lake beside a meadow
+sounds half and half. With Enhanced Sounds on, each surface's rain is also filtered; with it off, its volume and pitch change instead. Blocks are sorted by
+their sound type, so most modded blocks need nothing, and a block with a sound type of its mod's own that steps like one of Minecraft's is sorted as
+that one; see :doc:`packs/tagging` for the tags that sort the rest.
+
 In the cold, frost grows on the outside of glass windows (clear glass only on Minecraft 1.21.1), in from their edges, thickest before sunrise; the sun melts it from east facing windows in the
 morning and west facing ones in the evening.
 
-* :confval:`weatherOptions.enableStormSimulation` turns storm strength on or off.
-* :confval:`weatherOptions.enableParticlePrecipitation`, :confval:`weatherOptions.enableDustStorms`, and :confval:`weatherOptions.enableStormSounds` control the drops, dust, and sound.
-* :confval:`weatherOptions.enableAfterRainDrips` controls the drips after rain, :confval:`weatherOptions.enableSnowOnSides` whether snow sticks to walls
-  and trunks, :confval:`weatherOptions.enableWindowStreaks` the rain on windows, and :confval:`weatherOptions.enableWindowFrost` the frost on them.
-* :confval:`weatherOptions.precipitationDensity`, :confval:`weatherOptions.precipitationRange`, :confval:`weatherOptions.rainDropScale`,
-  :confval:`weatherOptions.snowflakeScale`, and :confval:`weatherOptions.rainTint` change how much rain and snow there is, how far it reaches, and how it
+* :confval:`weatherOptions.storms.enableStormSimulation` turns storm strength on or off.
+* :confval:`weatherOptions.precipitation.enableParticlePrecipitation`, :confval:`weatherOptions.precipitation.enableDustStorms`, and :confval:`weatherOptions.storms.enableStormSounds` control the drops, dust, and sound, and :confval:`weatherOptions.storms.enableRainSurfaces` whether rain sounds like what it falls on.
+* :confval:`weatherOptions.precipitation.enableAfterRainDrips` controls the drips after rain, :confval:`weatherOptions.precipitation.enableSnowOnSides` whether snow sticks to walls
+  and trunks, :confval:`weatherOptions.precipitation.enableWindowStreaks` the rain on windows, and :confval:`weatherOptions.enableWindowFrost` the frost on them.
+* :confval:`weatherOptions.precipitation.precipitationDensity`, :confval:`weatherOptions.precipitation.precipitationRange`, :confval:`weatherOptions.precipitation.rainDropScale`,
+  :confval:`weatherOptions.precipitation.snowflakeScale`, and :confval:`weatherOptions.precipitation.rainTint` change how much rain and snow there is, how far it reaches, and how it
   looks, including how blue the rain is.
+* :confval:`weatherOptions.precipitation.gpuDrops` shapes the rain, snow and dust, and what they leave behind, on the graphics card rather than the CPU (*26.3-5.3.0*, on by
+  default). Turn it off if they look wrong.
 
 The particle rain and snow are not used while a shader pack is in use, or when the Particle Rain or Simple Weather mod is installed. The ``/dsweather`` command can
 be used to see how storms of a given strength look; see :doc:`commands/commands`.
@@ -177,13 +219,45 @@ They change a little at a time, a cloud fading in or out rather than appearing o
 wind up high, which follows the day's wind. Far off they fade out into the fog: in rain the deck overhead stays dark while the distance turns to haze, and a
 dust storm hides all but what is right overhead.
 
-* :confval:`weatherOptions.enableDynamicClouds` turns them on or off; Minecraft's own clouds are drawn when they are off.
+* :confval:`weatherOptions.sky.enableDynamicClouds` turns them on or off; Minecraft's own clouds are drawn when they are off.
 * :confval:`weatherOptions.cloudDistance` sets how far they reach, whatever the render distance, on Minecraft 1.21.1. On 1.21.11 they reach as far as
   Minecraft's *Cloud Distance* option.
 
 They are not drawn while a shader pack is in use, when clouds are turned off in Minecraft's Video Settings, or in dimensions that draw their own clouds
 (see ``dynamicClouds`` in :doc:`schemas/dimensions`). ``/dsweather clouds`` holds how much of the sky they cover, to see how they look; see
 :doc:`commands/commands`.
+
+Rainbows
+~~~~~~~~
+
+*Added 26.3-5.3.0, experimental*
+
+As rain eases to a drizzle or stops while the sun is low, a rainbow can show in the sky opposite the sun, fading as the shower moves on, red outside and
+violet inside. After a strong storm, a fainter second bow shows outside it with its colors reversed. At night, with the moon full or nearly so and low, a clearing can leave a
+moonbow instead: faint and pale, as eyes see one. A rainbow is as bright as the sky lets it be: against a sky the rain or the hour has grayed, it is dimmer.
+Rainbows only form where it rains rather than snows, and every player in a world sees the same ones.
+
+* :confval:`weatherOptions.sky.enableRainbows` turns them on or off, and :confval:`weatherOptions.sky.rainbowChance` sets how often a clearing leaves one.
+* :confval:`weatherOptions.sky.skyStyle` sets how they look: ``BLOCKY`` (the default), flat stripes stepping in blocks around the bow to suit the game, or
+  ``REALISTIC``, with the colors worked out from how sunlight passes through raindrops, the sky brighter within the bow and a darker band between the two.
+
+They are not drawn while a shader pack is in use. ``/dsweather rainbow`` shows one whatever the weather, to see how it looks (see :doc:`commands/commands`),
+and scripts can ask ``weather.isRainbow()`` (see :doc:`scripting/functions`).
+
+Halos and Sun Dogs
+~~~~~~~~~~~~~~~~~~
+
+*Added 26.3-5.3.0, experimental*
+
+In cold biomes under a clear sky, ice crystals in the air can ring the sun with a halo 22 degrees out, white with a faintly red inner edge, with a sun dog level with the
+sun on either side: a bright patch of color that moves further out and fades as the sun climbs. They fade as clouds build, so with the `Clouds`_ on they show
+only on the clearest days, and never while it snows. Every player in a world sees the same halos.
+
+* :confval:`weatherOptions.sky.enableHalos` turns them on or off, and :confval:`weatherOptions.sky.haloChance` sets how often a quarter of a day of cold fair
+  weather has one.
+* :confval:`weatherOptions.sky.skyStyle` sets how they look, as it does for rainbows.
+
+They are not drawn while a shader pack is in use.
 
 Wind
 ~~~~
@@ -200,7 +274,7 @@ Ground Fog
 *Added 1.21.1-0.4.7, experimental*
 
 Mist lies low over the ground in swamps and eerie biomes such as the Dark Forest, drifting with the wind. It is thickest between midnight and morning, and heavy
-rain thins it out. See :confval:`weatherOptions.enableGroundFog` to turn it off and :confval:`weatherOptions.groundFogQuality` to change how finely it is drawn.
+rain thins it out. See :confval:`fogOptions.enableGroundFog` to turn it off and :confval:`fogOptions.groundFogQuality` to change how finely it is drawn.
 
 Fog
 ~~~
@@ -223,7 +297,16 @@ The realistic aurora (*added 26.3-5.1.0*, and the default there) is modeled on r
 leaning as real ones do, green with red above and a pink fringe, with blue-violet where sunlight reaches their tops. A night's aurora grows, breaks up brighter and closer,
 and fades into pulsing patches toward morning. Some nights are quiet and some active, with rays, and now and then a night builds into a storm that is brighter and redder
 and can reach overhead (:confval:`auroraOptions.realistic.stormChance`). A bright moon washes out the faint parts (:confval:`auroraOptions.realistic.moonWashout`). Every
-player in a world sees the same aurora. ``/dsaurora`` shows tonight's, and can hold one to look at (see :doc:`commands/commands`).
+player in a world sees the same aurora. ``/dsaurora`` shows tonight's, and can hold one to look at (see :doc:`commands/commands`). *Since 26.3-5.3.0*, its rays
+are finer and feathery, swaying with height, with no dark gaps between them; its arcs fold and wave more; one night in four brings the nearest arc in closer; arcs
+stacked one behind another are softer; and pulsing patches dim rather than go out.
+
+The cinematic aurora (*added 26.3-5.3.0*) is the stylized ribbons of photographs and games rather than the real thing. Wide, soft curtains of saturated
+green, with a bright yellow-green lower edge and violet toward their tops, fold in long S-curves, curl back into hooks, and are free to sweep overhead from one horizon to
+the other. Brighter and dimmer stretches run along them, now and then one far brighter, and the sky around them is lifted to a faint teal. How active a night is follows
+the realistic aurora of the same night: active nights draw the ribbons in closer and make them brighter and livelier, with more violet. Every player in a world sees the
+same ribbons on the same night. It is drawn at half the screen's size by default (:confval:`auroraOptions.cinematic.quality`), as it costs much more than the realistic
+aurora at full size.
 
 The classic aurora is the original Dynamic Surroundings curtains of light in the northern sky, and is the only style on 1.21.11 and 1.21.1.
 
@@ -247,11 +330,15 @@ down a single block makes a gentle sound. Taller waterfalls are louder and splas
 Rings spread on the water where a waterfall lands in still water, and spray leaves a ripple where it falls back on the water, as rain does. See
 :confval:`waterfallOptions.enableRings`. (*Added 26.3-5.1.0*)
 
+*Since 26.3-5.3.0*, the mist can be soft, as before, or Minecraft's own geyser puffs tinted by the water, as steam can; see
+:confval:`waterfallOptions.mistStyle`.
+
 Steam and Flame Jets
 ~~~~~~~~~~~~~~~~~~~~
 
 Water next to a hot block such as lava or magma gives off steam, and lava and fully grown nether wart send up jets of flame that light up the area around
-them. See :confval:`blockEffects.steamColumnEnabled` and :confval:`flameJetOptions.enableFlameJets`.
+them. See :confval:`blockEffects.steamColumnEnabled` and :confval:`flameJetOptions.enableFlameJets`. *Since 26.3-5.3.0*, steam can be soft mist, as before,
+or Minecraft's own geyser puffs, as in the 1.12.2 version; see :confval:`blockEffects.steamStyle`.
 
 Skeleton skulls placed in the world burn with little flickering flames in their eyes, and wither skeleton skulls with blue
 soul fire, lighting the floor and wall around them. See :confval:`blockEffects.skullFlamesEnabled`. (*Added 1.21.1-0.4.8*)
@@ -435,16 +522,38 @@ The numbers are drawn with the game's font, so a resource pack that changes the 
 See :confval:`lightLevelOptions.mode`, :confval:`lightLevelOptions.colors`, :confval:`lightLevelOptions.range`, :confval:`lightLevelOptions.hideSafe` and
 :confval:`lightLevelOptions.showLegend`.
 
+Mod Support
+-----------
+
+Some mods change what Dynamic Surroundings does in more ways than a line can say. Their pages give the details:
+
+* :doc:`mods/sereneseasons`: the season sets the temperature, rain or snow, the clock, and scripts.
+* :doc:`mods/eclipticseasons` (*added 26.3-5.3.0*): the solar term sets the season, rain or snow, lighter storms, snow underfoot, and the length of the day.
+* :doc:`mods/plasmovoice` (*added 26.3-5.3.0*): nearby players' voices get reverb, occlusion, and air absorption, and its own occlusion is held off.
+
+Other mods that work with Dynamic Surroundings are listed in :doc:`installation`.
+
+.. toctree::
+   :hidden:
+
+   mods/sereneseasons
+   mods/eclipticseasons
+   mods/plasmovoice
+
 Other
 -----
 
-* **Seasons**: with Serene Seasons installed, the season changes temperature dependent effects such as frost breath and biome sounds, and is available to scripts.
+* **Seasons**: with Serene Seasons or Ecliptic Seasons installed, the season changes temperature dependent effects such as frost breath, and is available to
+  scripts. See `Mod Support`_.
 * **Vanilla servers**: Dynamic Surroundings works when connected to a Vanilla server, as everything it does is on the client.
-* **Sound credits**: the *Sound Credit* button in Minecraft's *Music & Sounds* options lists credit and license information for the mod's sounds.
+* **Sound credits**: the *Attributions* button in Minecraft's *Music & Sounds* options lists credit and license information for the mod's sounds, music
+  and textures. *Since 26.3-5.3.0*, the same screen also opens from a *Dynamic Surroundings* button in *Options*, *Credits & Attribution*, and it lists the
+  credits of every active resource pack and mod that has its own beside the mod's: pick one from the list on the left (shown when there is more than one) to
+  read it. The example resource packs show up there when turned on. How a pack or mod adds its credits is in :ref:`Pack Layout <pack-credits>`.
   *Since 26.3-5.2.0*, every sound has a known source and license, and all of them allow commercial use, so videos and streams with the mod's sounds can be
   monetized as long as the credits are given (some are CC BY, which asks for a credit). The full list is the mod's ``CREDITS.md``.
 * **Diagnostic overlay**: bind the *Diagnostic Overlay* key (under *Dynamic Surroundings* in the controls) to show information about the player's biome and the
-  effects around them, without crowding Minecraft's F3 screen. With Simple Voice Chat installed, it also shows whether voices are processed and how many are
+  effects around them, without crowding Minecraft's F3 screen. With Simple Voice Chat or Plasmo Voice installed, it also shows whether voices are processed and how many are
   playing.
 * **Commands**: client side commands for reloading configuration, testing scripts, and dumping configuration. See :doc:`commands/commands`.
 * **Guards** (*added 1.21.1-0.4.8, Minecraft 1.21.1 only*): fixes for problems other mods cause, each of which can be turned off. The first repairs particles drawn as squares when

@@ -210,6 +210,14 @@ global
     :return: ``true`` if both :confval:`scaryContent.allowScaryContent` and :confval:`scaryContent.enableLightning` are on, ``false`` otherwise.
     :rtype: Boolean
 
+.. js:function:: global.playCreativeMusic()
+
+    Indicates whether Minecraft's creative music may play outside creative mode. The game's own music for a biome uses it, with
+    ``!player.isCreative()``, for when the creative music joins the choices (see :doc:`../misc/music`). (*Added 26.3-5.3.0*)
+
+    :return: Returns :confval:`musicManagerOptions.playCreativeMusicWhileSurvival` from the configuration file.
+    :rtype: Boolean
+
 .. _namespace-lib:
 
 lib
@@ -623,8 +631,8 @@ Functions in this namespace are related to the state of the current player.
 season
 ------
 
-This namespace provides information about the current season, if any. If Serene Seasons is installed, this information will reflect the current season defined by Serene Seasons.
-If Serene Seasons is not installed, the season will always be Spring.
+This namespace provides information about the current season, if any. With Serene Seasons or Ecliptic Seasons installed, it reflects that mod's season
+(see :doc:`../mods/sereneseasons` and :doc:`../mods/eclipticseasons`). Without a seasons mod, the season is always Spring.
 
 .. note::
     These functions are not available for biome condition scripts.
@@ -805,4 +813,13 @@ This namespace has all functions related to weather.
     Evaluates if the wind is currently gusting. Gusts come and go within seconds. (*Added 1.21.1-0.4.7*)
 
     :return: Returns ``true`` if the wind is gusting, ``false`` otherwise.
+    :rtype: Boolean
+
+.. js:function:: weather.isRainbow()
+
+    Evaluates if a rainbow is in the sky: one left by rain easing off with the sun low, or one shown with
+    ``/dsweather rainbow``, while it shows and as it fades. ``false`` once it has faded with Rainbows turned off, a shader
+    pack in use, or in a dimension without the Overworld's sky (the Nether, the End). (*Added 26.3-5.3.0*)
+
+    :return: Returns ``true`` if a rainbow is showing, ``false`` otherwise.
     :rtype: Boolean

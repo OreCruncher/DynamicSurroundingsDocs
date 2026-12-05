@@ -23,7 +23,7 @@ The file is an array of presets:
             "group": "features",
             "values": {
                 "weatherOptions.enableWindowFrost": true,
-                "weatherOptions.enableGroundFog": true,
+                "fogOptions.enableGroundFog": true,
                 "auroraOptions.enableAuroras": true,
                 "entityEffects.enableDamagePopoffs": false,
                 "entityEffects.showCritWords": false
@@ -62,7 +62,8 @@ The file is an array of presets:
         - ``true`` removes the preset with this id instead of defining one; nothing else is needed. Default is ``false``.
     *   - values
         - Object
-        - The settings the preset sets: each setting's section and name, as in ``dsurround.json`` (``"weatherOptions.enableGroundFog"``), and the value to give it.
+        - The settings the preset sets: each setting's section and name, as in ``dsurround.json`` (``"fogOptions.enableGroundFog"``), with a group inside a
+          section named too (``"weatherOptions.sky.enableDynamicClouds"``), and the value to give it.
           Settings not listed are left as they are. Required unless the preset is hidden.
 
 Dynamic Surroundings' own presets are read first, then those of other namespaces, so a modpack's file can replace or hide them; a new preset goes at the end of its row.
@@ -70,3 +71,8 @@ Dynamic Surroundings' own presets are read first, then those of other namespaces
 When the presets are loaded, a value that names no setting, has the wrong type, is outside the setting's range, needs a restart, or is in the
 :confval:`Scary Content <scaryContent.allowScaryContent>` section is left out and a warning is written to the log, naming the namespace, the preset, and the setting; the
 rest of the preset is kept. Presets are read again on ``/dsreload`` and when resources are reloaded.
+
+*Since 26.3-5.3.0*, a setting named where it used to be, before it moved (see the moved settings in :doc:`../config/modconfiguration`), is applied in its new
+place, as an older ``dsurround.json`` is, so a preset written for an earlier version keeps working. A warning in the log names the new place, to update the
+preset with. The settings that moved in 26.3-5.3.0 are still in their old places on Minecraft 1.21.11 and 1.21.1, so a preset for those versions names them
+there.

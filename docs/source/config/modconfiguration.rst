@@ -36,8 +36,8 @@ Presets add up. Each feature preset turns one kind of feature on or off, so appl
     *   - Preset
         - What it does
     *   - Vanilla+ (``vanillaPlus``)
-        - Richer sound, vanilla looks: keeps ambience, remapped sounds, footstep accents, and waterfall sounds, and turns off combat feedback, weather and sky effects,
-          world details, and world actors.
+        - Richer sound, vanilla looks: keeps ambience, remapped sounds, and footstep accents, and turns off combat feedback, weather and sky effects,
+          world details (steam and waterfalls, their sounds included), and world actors.
     *   - Atmosphere (``atmosphere``)
         - Turns on weather and sky effects: storms and their sounds, particle rain, snow and dust, after-rain drips, snow on sides, ripples on water, window
           streaks and frost, ground fog, fog, dynamic clouds, auroras, and wind blowing particles. On 26.3, also the world actors but apparitions: dust devils,
@@ -50,7 +50,7 @@ Presets add up. Each feature preset turns one kind of feature on or off, so appl
     *   - Defaults (``defaults``)
         - Puts every feature the presets cover back as the mod comes, with the jump sound off.
 
-The performance presets trade detail for speed. They set the ground fog's and the realistic aurora's quality, the density and range of particle rain and snow, the block and entity effect ranges,
+The performance presets trade detail for speed. They set the ground fog's and the auroras' quality, the density and range of particle rain and snow, the block and entity effect ranges,
 and a few costly details: waterfall mist, froth, and rings, dynamic clouds, and the light from flame jets and fireflies. Their values were measured with benchmark runs.
 
 .. list-table:: Performance Presets
@@ -61,12 +61,13 @@ and a few costly details: waterfall mist, froth, and rings, dynamic clouds, and 
     *   - Preset
         - What it does
     *   - Low (``low``)
-        - For slower computers: ``FAST`` ground fog and aurora, half the rain, snow, and dust and nearer (range 10), block effects out to 32 blocks, entity effects out to 32,
+        - For slower computers: ``FAST`` ground fog and auroras, half the rain, snow, and dust and nearer (range 10), block effects out to 32 blocks, entity effects out to 32,
           and no waterfall mist, froth, or rings, dynamic clouds, or light from flame jets and fireflies.
     *   - Medium (``medium``)
         - Quality and ranges as the mod comes, with waterfall mist, froth, and rings, dynamic clouds, and the light from flame jets and fireflies on.
     *   - High (``high``)
-        - For fast computers: rain, snow, and dust drawn farther (range 20), block effects out to 64 blocks, and entity effects out to 48. The ground fog stays
+        - For fast computers: rain, snow, and dust drawn farther (range 20), block effects out to 64 blocks, entity effects out to 48, and the cinematic aurora
+          ``FANCY`` (*26.3-5.3.0*). The ground fog stays
           ``FANCY``: ``FABULOUS`` costs about three times as much while walking through the mist, so it is left for players to choose themselves.
 
 Since waterfall mist, dynamic clouds, and the lights are features too, a feature preset applied after Low turns them back on. Feature presets never change the
@@ -228,7 +229,7 @@ enhancedSounds
         // Enable/disable sound occlusion processing (sound muffling behind blocks)
         // Default: false
         "enableOcclusionProcessing": false,
-        // Apply enhanced sound processing to players' voices from Simple Voice Chat
+        // Apply enhanced sound processing to players' voices from Simple Voice Chat or Plasmo Voice
         // Default: true
         "enableVoiceChatProcessing": true,
         // Check whether reflections reach the player only from each reverb ray's last reflection, instead of from every reflection. Cheaper; may sound different
@@ -275,7 +276,7 @@ enhancedSounds
     :default: ``true``
     :no-contents-entry:
 
-    *Experimental*. With `Simple Voice Chat <https://modrinth.com/plugin/simple-voice-chat>`_ installed, the voices of nearby players get the same reverb, occlusion, and air absorption as other sounds, so a player talking in a cave echoes. Group chat, which is not positional, plays as it is. Has no effect unless :confval:`enhancedSounds.enableEnhancedSounds` is on. Takes effect immediately. (*Added 1.21.1-0.4.7*)
+    *Experimental*. With `Simple Voice Chat <https://modrinth.com/plugin/simple-voice-chat>`_ installed, or `Plasmo Voice <https://modrinth.com/plugin/plasmo-voice>`_ (*since 26.3-5.3.0*), the voices of nearby players get the same reverb, occlusion, and air absorption as other sounds, so a player talking in a cave echoes. Group chat, which is not positional, plays as it is. Has no effect unless :confval:`enhancedSounds.enableEnhancedSounds` is on. Takes effect immediately. (*Added 1.21.1-0.4.7*)
 
 .. confval:: enhancedSounds.simplifiedSharedAirspace
     :type: ``boolean``
@@ -319,21 +320,26 @@ soundOptions
         // Emit stack trace when discarding sounds
         // Default: false
         "logStacktraceWhenDiscarding": false,
-        // Ambient sounds played by the mod will be multiplied by this factor
-        // Range: 0 - 400, default: 100
-        "ambientVolumeScaling": 100,
         // Enables replacement of thunder sounds with Dynamic Surroundings' version
         // Default: true
         "replaceThunderSounds": true,
-        // Enables playing biome background music while in creative
-        // Default: false
-        "playBiomeMusicWhileCreative": false,
-        // Enables display of toast messages for credited music
-        // Default: true
-        "displayToastMessagesForMusic": true,
         // Enables sound remapping when sounds are played
         // Default: true
-        "remapSounds": true
+        "remapSounds": true,
+        // While a jukebox plays a record nearby, the mod's biome ambience, animal calls and weather sounds play at this volume, in percent, and music lower still (its square: 30 leaves music at 9). Whole within 8 blocks of the record, easing to none at 64, and less as the game's Jukebox/Note Blocks slider turns records down. 100 turns it off
+        // Range: 0 - 100, default: 30
+        "recordDucking": 30,
+        // Volumes for groups of sounds the game's own sliders don't set apart, each multiplying the sliders a sound already has
+        "categoryVolumes": {
+          // Range: 0 - 400, default: 100
+          "footsteps": 100,
+          // Range: 0 - 400, default: 100
+          "biomes": 100,
+          // Range: 0 - 400, default: 100
+          "animals": 100,
+          // Range: 0 - 400, default: 100
+          "blockAmbience": 100
+        }
       }
     }
 
@@ -351,34 +357,12 @@ soundOptions
 
     Flag indicating whether to log a stack trace when discarding a sound play. This is useful for debugging issues with other mods that are not playing sounds correctly. (*Added 1.21.1-0.4.4*)
 
-.. confval:: soundOptions.ambientVolumeScaling
-    :type: ``integer``
-    :default: ``100``
-    :no-contents-entry:
-
-    Scaling factor to apply to all ambient sounds that are played. This factor is on top of the sound slider scaling of Minecraft. This value can be 0 - 400.
-
 .. confval:: soundOptions.replaceThunderSounds
     :type: ``boolean``
     :default: ``true``
     :no-contents-entry:
 
     Flag indicating whether to replace Minecraft's thunder sounds with the ones from Dynamic Surroundings.
-
-.. confval:: soundOptions.playBiomeMusicWhileCreative
-    :type: ``boolean``
-    :default: ``false``
-    :no-contents-entry:
-
-    Normally when a player is in creative mode the music that is played is for the creative session. Enabling this feature will allow the regular biome music to play as if the player was not in creative mode.
-
-.. confval:: soundOptions.displayToastMessagesForMusic
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    Controls whether a toast popout will be displayed when playing music that required attribution. On Minecraft 1.21.11, when Minecraft's *Music Toast* option
-    shows toasts, its toast is used instead.
 
 .. confval:: soundOptions.remapSounds
     :type: ``boolean``
@@ -387,6 +371,52 @@ soundOptions
 
     Enables sound remapping when sounds are played. Enabling tells Dynamic Surroundings to replace various step sounds with replacement versions, and a bow's
     shot, by a player or a skeleton, with the bowstring's release. (*Added 1.21.1-0.4.2; bow shots added 1.21.1-0.4.8*)
+
+.. confval:: soundOptions.recordDucking
+    :type: ``integer``
+    :default: ``30``
+    :no-contents-entry:
+
+    While a jukebox plays a record nearby, Dynamic Surroundings' biome ambience, animal calls, and weather sounds play at this volume, in percent, and music
+    lower still: its square, so 30 leaves music at 9. The sounds are lowered fully within 8 blocks of the jukebox, less with distance, and not at all past 64,
+    and less again as Minecraft's *Jukebox/Note Blocks* slider turns records down (not at all at 0%). They ease down over a second and back over three once the
+    record ends. 100 turns it off. Also on Minecraft's *Music & Sounds* screen, as *Under Records*. This value can be 0 - 100. (*Added 26.3-5.3.0*)
+
+.. confval:: soundOptions.categoryVolumes.footsteps
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    Volume of every footstep, in percent: Minecraft's, Dynamic Surroundings', and other mods' step sounds (block and mob steps, remapped steps), and the
+    footstep accents. It multiplies the *Players*, *Hostile*, and *Friendly* sliders the steps already play on. At 0 the footstep accents aren't worked out.
+    Also on Minecraft's *Music & Sounds* screen. This value can be 0 - 400. (*Added 26.3-5.3.0*)
+
+.. confval:: soundOptions.categoryVolumes.biomes
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    Volume of Dynamic Surroundings' biome ambience, in percent: forests, oceans, rivers, wind, caves, crickets, villages. It multiplies the *Ambient* slider. At
+    0 these sounds aren't played at all. Also on Minecraft's *Music & Sounds* screen. This value can be 0 - 400. (*Added 26.3-5.3.0*, taking the value of
+    ``soundOptions.ambientVolumeScaling``)
+
+.. confval:: soundOptions.categoryVolumes.animals
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    Volume of the animal calls Dynamic Surroundings plays, in percent: birds, owls, wolves, coyotes, seagulls, whales, frogs, bees. It multiplies the *Ambient*
+    slider. At 0 they aren't played at all. Also on Minecraft's *Music & Sounds* screen. This value can be 0 - 400. (*Added 26.3-5.3.0*, taking the value of
+    ``soundOptions.ambientVolumeScaling``)
+
+.. confval:: soundOptions.categoryVolumes.blockAmbience
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    Volume of the sounds blocks around the player make, in percent: waterfalls, dripping water, electric arcs, cracking ice, nether brick, soul sand. It
+    multiplies the *Ambient* slider. At 0 they aren't played at all. Also on Minecraft's *Music & Sounds* screen. This value can be 0 - 400. (*Added
+    26.3-5.3.0*, taking the value of ``soundOptions.ambientVolumeScaling``)
 
 scaryContent
 ++++++++++++
@@ -443,6 +473,9 @@ blockEffects
         // Enable/disable steam column effect when liquids are adjacent to hot sources, like lava and magma
         // Default: true
         "steamColumnEnabled": true,
+        // How steam looks: MIST, soft puffs that fade into the blocks they meet, or VANILLA, the game's own geyser puffs, which stop at blocks
+        // Default: MIST
+        "steamStyle": "MIST",
         // Enable/disable little flames burning in the eyes of skeleton skulls placed in the world (blue soul fire for wither skeleton skulls)
         // Default: true
         "skullFlamesEnabled": true,
@@ -471,6 +504,18 @@ blockEffects
     :no-contents-entry:
 
     Enables the steam effect for when water is close to a hot block (ie, something like lava or magma).
+
+.. confval:: blockEffects.steamStyle
+    :type: ``enum``
+    :default: ``MIST``
+    :no-contents-entry:
+
+    How steam looks:
+
+    * ``MIST`` soft puffs that fade into the blocks they meet.
+    * ``VANILLA`` Minecraft's own geyser puffs, which stop at blocks, as in the 1.12.2 version. It takes about the mist's time to draw.
+
+    Both rise, sway, and drift with the wind the same way. The *World* and *Defaults* presets set ``MIST``. (*Added 26.3-5.3.0*)
 
 .. confval:: blockEffects.skullFlamesEnabled
     :type: ``boolean``
@@ -512,7 +557,7 @@ waterfallOptions
     {
       // Configuration options for waterfalls
       "waterfallOptions": {
-        // Enable/disable waterfall effects where flowing water lands
+        // Enable/disable waterfall effects where flowing water lands; off, it also turns off water froth
         // Default: true
         "enableWaterfalls": true,
         // Enable/disable sounds from waterfalls, and from water stepping down a block
@@ -524,6 +569,9 @@ waterfallOptions
         // Enable/disable waterfall mist: many small puffs of mist thrown up where a waterfall lands
         // Default: true
         "enableMist": true,
+        // How waterfall mist looks: MIST, soft puffs that fade into the water and rock, or VANILLA, the game's own geyser puffs, tinted by the water
+        // Default: MIST
+        "mistStyle": "MIST",
         // Enable/disable water froth: foam where flowing water drops one block (with a gentle sound) and around where waterfalls land
         // Default: true
         "enableFroth": true,
@@ -538,7 +586,8 @@ waterfallOptions
     :default: ``true``
     :no-contents-entry:
 
-    Enables waterfall effects, their sounds and particles, where flowing water lands. Turning this off disables waterfalls entirely. (*Formerly* ``blockEffects.waterfallsEnabled``)
+    Enables waterfall effects, their sounds and particles, where flowing water lands. Turning this off disables waterfalls entirely, and *since 26.3-5.3.0* the froth where water steps down a block
+    (:confval:`waterfallOptions.enableFroth`) with them. (*Formerly* ``blockEffects.waterfallsEnabled``)
 
 .. confval:: waterfallOptions.enableSounds
     :type: ``boolean``
@@ -561,12 +610,25 @@ waterfallOptions
 
     Enables waterfall mist: many small puffs of mist thrown up and drifting out from where a waterfall lands.
 
+.. confval:: waterfallOptions.mistStyle
+    :type: ``enum``
+    :default: ``MIST``
+    :no-contents-entry:
+
+    How waterfall mist looks:
+
+    * ``MIST`` soft puffs that fade into the water and rock.
+    * ``VANILLA`` smaller puffs, Minecraft's own geyser puffs, tinted by the water. It takes about a quarter of the mist's time to draw.
+
+    Both churn and drift with the wind the same way, and neither stops at blocks. The *World* and *Defaults* presets set ``MIST``. (*Added 26.3-5.3.0*)
+
 .. confval:: waterfallOptions.enableFroth
     :type: ``boolean``
     :default: ``true``
     :no-contents-entry:
 
-    Enables water froth: foam on the water, carried along by the current. Forms where flowing water drops one block (on every step down a slope, with a gentle sound) and around where waterfalls land.
+    Enables water froth: foam on the water, carried along by the current. Forms where flowing water drops one block (on every step down a slope, with a gentle sound) and around where waterfalls land. Off while
+    :confval:`waterfallOptions.enableWaterfalls` is off (*since 26.3-5.3.0*).
 
 .. confval:: waterfallOptions.enableRings
     :type: ``boolean``
@@ -851,7 +913,7 @@ footstepAccents
         // Enable/disable accents for armor that is worn
         // Default: true
         "enableArmorAccents": true,
-        // Enable/disable accents when it is raining or blocks are waterlogged
+        // Enable/disable accents when it is raining or the feet are in water
         // Default: true
         "enableWetSurfaceAccents": true,
         // Enable/disable accents when the player is walking on squeaky blocks
@@ -879,7 +941,11 @@ footstepAccents
     :default: ``true``
     :no-contents-entry:
 
-    Enables water splash sounds when walking on blocks such as lily pads. Also, a splash sound will play when walking out in the open during a rain storm.
+    Enables water splash sounds when walking on lily pads and through water, by how deep the water is over the feet: a light splash on a water-logged bottom
+    slab or the lower half of stairs, louder wading through a pool, and none with the head under (*since 26.3-5.3.0*; before, any water-logged block splashed,
+    even where the feet stayed dry on top of it). In the rain, steps out in the open also sound like the ground: grass and dirt
+    squelch once muddy, stone, wood, metal and glass give a light wet slap, and sand, gravel, snow and leaves stay quiet. The wetter the ground, the
+    louder the steps.
 
 .. confval:: footstepAccents.enableFloorSqueaks
     :type: ``boolean``
@@ -1125,184 +1191,102 @@ Dynamic Surroundings simulates storms on the client. When it starts to rain, eac
 seeded by the Minecraft day so every player in a world sees the same storm on the same day. Storm simulation only works in dimensions where other mods do not hook weather rendering, and the particle
 weather effects turn themselves off if the Particle Rain or Simple Weather mod is installed. The ``/dsweather`` command can be used to see how storms of a given strength look.
 
+*Since 26.3-5.3.0* the settings are grouped: ``storms`` for how strong storms get and how they sound, ``precipitation`` for the particle rain, snow and dust
+and what they leave behind, and ``sky`` for the clouds, rainbows and halos. Ground fog's two settings have moved to `fogOptions`_. On Minecraft 1.21.11 and
+1.21.1 these settings are directly in ``weatherOptions`` (``weatherOptions.enableStormSimulation`` and so on), with ground fog's there too. An older
+``dsurround.json`` carries its values over to the new places when loaded.
+
 .. code-block:: JSON
 
     {
       // Configuration options for weather
       "weatherOptions": {
-        // Enable/disable simulated storms, each storm has its own strength, from a drizzle to a downpour
-        // Default: true
-        "enableStormSimulation": true,
-        // The weakest a storm can be, as a percent of full strength
-        // Range: 1 - 100, default: 10
-        "minStormIntensity": 10,
-        // The strongest a storm can be, as a percent of full strength
-        // Range: 1 - 100, default: 100
-        "maxStormIntensity": 100,
-        // How far a storm eases off between its surges, as a percent of its peak
-        // Range: 0 - 100, default: 40
-        "stormVariation": 40,
-        // Draw rain and snow as individual drops instead of vanilla's sheets
-        // Default: true
-        "enableParticlePrecipitation": true,
-        // How many drops of particle rain and snow there are, as a percent of the most
-        // Range: 25 - 100, default: 100
-        "precipitationDensity": 100,
-        // How far from the player, in blocks, particle rain, snow and dust are drawn
-        // Range: 8 - 32, default: 14
-        "precipitationRange": 14,
-        // How big particle rain drops are drawn, as a percent of their usual size
-        // Range: 50 - 250, default: 100
-        "rainDropScale": 100,
-        // How blue particle rain is: 0 is a nearly colorless pale gray, 100 a deep blue
-        // Range: 0 - 100, default: 15
-        "rainTint": 15,
-        // How big particle snowflakes are drawn, as a percent of their usual size
-        // Range: 50 - 200, default: 100
-        "snowflakeScale": 100,
-        // With particle rain and snow on, storms in deserts and badlands blow dust and thicken the fog
-        // Default: true
-        "enableDustStorms": true,
-        // Rain sounds that follow the storm's strength, from a patter to a roar, and the sound of blowing dust
-        // Default: true
-        "enableStormSounds": true,
-        // Water drips from leaves and overhanging edges for a while after the rain stops
-        // Default: true
-        "enableAfterRainDrips": true,
-        // With particle snow on, snowflakes blown by the wind against a wall or tree trunk stick to it for a moment
-        // Default: true
-        "enableSnowOnSides": true,
-        // With particle rain on, rain drops run down the outside of windows in stick-and-slide streaks
-        // Default: true
-        "enableWindowStreaks": true,
         // Frost forms on the outside of glass windows when it is cold (clear glass only on Minecraft 1.21.1)
         // Default: true
         "enableWindowFrost": true,
-        // Mist lying low over the ground in swamps and eerie biomes, drifting with the wind
-        // Default: true
-        "enableGroundFog": true,
-        // How finely the ground fog is drawn. Fast costs least; Fabulous costs several times Fancy
-        // Values: FAST, FANCY, FABULOUS, default: "FANCY"
-        "groundFogQuality": "FANCY",
-        // Clouds that change with the weather: scattered puffs that build up through fair afternoons, a low dark deck in a storm, towering in a thunderstorm. Drawn in place of vanilla's clouds
-        // Default: true
-        "enableDynamicClouds": true,
+        // Storms: how strong they get, how they surge, and how they sound (Minecraft 26.3; on 1.21.11 and 1.21.1 these settings are directly in weatherOptions)
+        "storms": {
+          // Enable/disable simulated storms, each storm has its own strength, from a drizzle to a downpour
+          // Default: true
+          "enableStormSimulation": true,
+          // The weakest a storm can be, as a percent of full strength
+          // Range: 1 - 100, default: 10
+          "minStormIntensity": 10,
+          // The strongest a storm can be, as a percent of full strength
+          // Range: 1 - 100, default: 100
+          "maxStormIntensity": 100,
+          // How far a storm eases off between its surges, as a percent of its peak
+          // Range: 0 - 100, default: 40
+          "stormVariation": 40,
+          // Rain sounds that follow the storm's strength, from a patter to a roar, and the sound of blowing dust
+          // Default: true
+          "enableStormSounds": true,
+          // Rain that sounds like what it falls on: ringing on metal, ticking on glass, pattering on leaves, plinking on water, duller on soft ground, boxy on wood
+          // Default: true
+          "enableRainSurfaces": true
+        },
+        // Rain, snow and dust storms drawn as particles, and what they leave behind (Minecraft 26.3; on 1.21.11 and 1.21.1 these settings are directly in weatherOptions)
+        "precipitation": {
+          // Draw rain and snow as individual drops instead of vanilla's sheets
+          // Default: true
+          "enableParticlePrecipitation": true,
+          // How many drops of particle rain and snow there are, as a percent of the most
+          // Range: 25 - 100, default: 100
+          "precipitationDensity": 100,
+          // How far from the player, in blocks, particle rain, snow and dust are drawn
+          // Range: 8 - 32, default: 14
+          "precipitationRange": 14,
+          // How big particle rain drops are drawn, as a percent of their usual size
+          // Range: 50 - 250, default: 100
+          "rainDropScale": 100,
+          // How blue particle rain is: 0 is a nearly colorless pale gray, 100 a deep blue
+          // Range: 0 - 100, default: 15
+          "rainTint": 15,
+          // How big particle snowflakes are drawn, as a percent of their usual size
+          // Range: 50 - 200, default: 100
+          "snowflakeScale": 100,
+          // With particle rain and snow on, storms in deserts and badlands blow dust and thicken the fog
+          // Default: true
+          "enableDustStorms": true,
+          // Water drips from leaves and overhanging edges for a while after the rain stops
+          // Default: true
+          "enableAfterRainDrips": true,
+          // With particle snow on, snowflakes blown by the wind against a wall or tree trunk stick to it for a moment
+          // Default: true
+          "enableSnowOnSides": true,
+          // With particle rain on, rain drops run down the outside of windows in stick-and-slide streaks
+          // Default: true
+          "enableWindowStreaks": true,
+          // Shape particle rain, snow and dust, and what they leave behind, on the graphics card each frame rather than on the CPU; turn off if they look wrong (Minecraft 26.3)
+          // Default: true
+          "gpuDrops": true
+        },
+        // Clouds, rainbows and halos (Minecraft 26.3; on 1.21.11 and 1.21.1 enableDynamicClouds is directly in weatherOptions)
+        "sky": {
+          // Clouds that change with the weather: scattered puffs that build up through fair afternoons, a low dark deck in a storm, towering in a thunderstorm. Drawn in place of vanilla's clouds
+          // Default: true
+          "enableDynamicClouds": true,
+          // How rainbows, moonbows and halos look: BLOCKY, flat stripes stepping in blocks to suit the game, or REALISTIC, their colors worked out from how light passes through raindrops and ice
+          // Values: BLOCKY, REALISTIC, default: "BLOCKY"
+          "skyStyle": "BLOCKY",
+          // As rain eases off with the sun low, a rainbow can show in the sky opposite the sun; after a strong storm, a fainter second bow outside it. By a full moon, a pale moonbow
+          // Default: true
+          "enableRainbows": true,
+          // How likely rain clearing with the sun low is to leave a rainbow, as a percent
+          // Range: 0 - 100, default: 50
+          "rainbowChance": 50,
+          // In cold biomes, under a clear sky, ice in the air can ring the sun with a halo, with a bright sun dog either side of it
+          // Default: true
+          "enableHalos": true,
+          // How likely a quarter of a day of cold fair weather is to have a halo, as a percent
+          // Range: 0 - 100, default: 25
+          "haloChance": 25
+        },
         // How far dynamic clouds reach, in chunks, whatever the render distance (Minecraft 1.21.1 only)
         // Range: 8 - 32, default: 24
         "cloudDistance": 24
       }
     }
-
-.. confval:: weatherOptions.enableStormSimulation
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    Enables simulated storms. Each storm has its own strength, from a drizzle to a downpour, rather than always building to full strength.
-
-.. confval:: weatherOptions.minStormIntensity
-    :type: ``integer``
-    :default: ``10``
-    :no-contents-entry:
-
-    The weakest a storm can be, as a percent of full strength. This value can be 1 - 100.
-
-.. confval:: weatherOptions.maxStormIntensity
-    :type: ``integer``
-    :default: ``100``
-    :no-contents-entry:
-
-    The strongest a storm can be, as a percent of full strength. This value can be 1 - 100.
-
-.. confval:: weatherOptions.stormVariation
-    :type: ``integer``
-    :default: ``40``
-    :no-contents-entry:
-
-    How far a storm eases off between its surges, as a percent of its peak. A storm's strength rises and falls every half minute or so; at 0 it holds steady. Once a thunderstorm's thunder has ended, the rain left behind only eases off. This value can be 0 - 100.
-
-.. confval:: weatherOptions.enableParticlePrecipitation
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    Draws rain and snow as individual drops near the player, as many as the storm's strength calls for, in place of vanilla's sheets of falling rain. Rain and snow drift with the wind. Not used while a shader pack is in use.
-
-.. confval:: weatherOptions.precipitationDensity
-    :type: ``integer``
-    :default: ``100``
-    :no-contents-entry:
-
-    How many drops of particle rain and snow there are, and puffs of dust, as a percent of the most. Lower it if heavy rain or snow slows the game. The Particles video setting lowers it further: Decreased halves it, Minimal quarters it. This value can be 25 - 100.
-
-.. confval:: weatherOptions.precipitationRange
-    :type: ``integer``
-    :default: ``14``
-    :no-contents-entry:
-
-    How far from the player, in blocks, particle rain, snow and dust are drawn. The drops are as dense at any range, so twice as far is four times as many drops to draw. Beyond the range the weather's fog stands in. The area is a circle around the player. This value can be 8 - 32. (*Default raised from 12 to 14, and the area made round rather than square, in 1.21.1-0.4.8*)
-
-.. confval:: weatherOptions.rainDropScale
-    :type: ``integer``
-    :default: ``100``
-    :no-contents-entry:
-
-    How big particle rain drops are drawn, as a percent of their usual size. It changes only how the rain looks: drops fall and splash as before. This value can be 50 - 250.
-
-.. confval:: weatherOptions.rainTint
-    :type: ``integer``
-    :default: ``15``
-    :no-contents-entry:
-
-    How blue particle rain is, falling and running down windows: 0 is a nearly colorless pale gray, 100 a deep blue. The rain is lit as the world is, so it
-    is darker at night and in shade whatever its tint. This value can be 0 - 100. (*Added 1.21.1-0.4.7*)
-
-.. confval:: weatherOptions.snowflakeScale
-    :type: ``integer``
-    :default: ``100``
-    :no-contents-entry:
-
-    How big particle snowflakes are drawn, as a percent of their usual size. Larger flakes cost more to draw: twice the size is about four times the work. This value can be 50 - 200.
-
-.. confval:: weatherOptions.enableDustStorms
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    With particle rain and snow on, a storm in a desert or badlands blows dust along the ground and thickens the fog, in place of the rain other biomes get.
-
-.. confval:: weatherOptions.enableStormSounds
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    Rain that sounds as strong as the storm: a soft patter in a drizzle, building to a roar in a downpour. Dust storms make the sound of blowing dust.
-
-.. confval:: weatherOptions.enableAfterRainDrips
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    Water drips from the lowest leaves of trees, and from overhanging edges such as eaves, for a while after the rain stops, fewer and fewer as things dry.
-    Edges drip while it rains too. Works whether or not particle rain is on. (*Added 1.21.1-0.4.7*)
-
-.. confval:: weatherOptions.enableSnowOnSides
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    With particle snow on, snowflakes blown by the wind against the side of a wall, leaves or a tree trunk stick there for a moment before melting, as they
-    do on the ground. Off, they only settle on top of things. (*Added 1.21.1-0.4.7*)
-
-.. confval:: weatherOptions.enableWindowStreaks
-    :type: ``boolean``
-    :default: ``true``
-    :no-contents-entry:
-
-    With particle rain on, rain drops on the outside of glass blocks and panes cling, then run down in short rushes, leaving a wet trail, as real drops do.
-    Where the glass ends over open air they drip off the edge; onto a sill or the wall below, they run off.
-    Windows facing the wind and open to the sky get the most; windows indoors or under eaves stay dry. Which blocks count as windows is the
-    ``dsurround:effects/windows`` block tag (glass blocks and panes), which a resource pack can add to. (*Added 1.21.1-0.4.7*)
 
 .. confval:: weatherOptions.enableWindowFrost
     :type: ``boolean``
@@ -1317,27 +1301,137 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
     ``dsurround:effects/frosted_windows`` block tag, which a resource pack can add to; ``/dsweather frost`` sets the frost for testing (see
     :doc:`../commands/commands`). (*Added 1.21.1-0.4.7*)
 
-.. confval:: weatherOptions.enableGroundFog
+.. confval:: weatherOptions.storms.enableStormSimulation
     :type: ``boolean``
     :default: ``true``
     :no-contents-entry:
 
-    *Experimental*. Mist lying low over the ground in swamps and eerie biomes, drifting with the wind. Which biomes have it is ``groundFog`` in
-    :doc:`../schemas/biomes`, and which dimensions ``groundFog`` in :doc:`../schemas/dimensions`. Not used while a shader pack is in use. See
-    :confval:`weatherOptions.groundFogQuality` for how finely it is drawn. (*Added 1.21.1-0.4.9; before, turned off with the quality's* ``NONE``,
-    *which carries over*)
+    Enables simulated storms. Each storm has its own strength, from a drizzle to a downpour, rather than always building to full strength. (*Moved from* ``weatherOptions.enableStormSimulation`` *in 26.3-5.3.0*)
 
-.. confval:: weatherOptions.groundFogQuality
-    :type: ``string``
-    :default: ``"FANCY"``
+.. confval:: weatherOptions.storms.minStormIntensity
+    :type: ``integer``
+    :default: ``10``
     :no-contents-entry:
 
-    How finely the ground fog is drawn. Possible selections are ``FAST``, ``FANCY``, and ``FABULOUS``. ``FAST`` draws it more coarsely and costs the
-    least; ``FABULOUS`` draws it most finely and costs several times as much as ``FANCY``. :confval:`weatherOptions.enableGroundFog` turns it off.
-    (*Before 1.21.1-0.4.9 it also had* ``NONE``, *which turned ground fog off; an older* ``dsurround.json`` *with* ``NONE`` *loads with ground fog off
-    and the quality back at* ``FANCY``)
+    The weakest a storm can be, as a percent of full strength. This value can be 1 - 100. (*Moved from* ``weatherOptions.minStormIntensity`` *in 26.3-5.3.0*)
 
-.. confval:: weatherOptions.enableDynamicClouds
+.. confval:: weatherOptions.storms.maxStormIntensity
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    The strongest a storm can be, as a percent of full strength. This value can be 1 - 100. (*Moved from* ``weatherOptions.maxStormIntensity`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.storms.stormVariation
+    :type: ``integer``
+    :default: ``40``
+    :no-contents-entry:
+
+    How far a storm eases off between its surges, as a percent of its peak. A storm's strength rises and falls every half minute or so; at 0 it holds steady. Once a thunderstorm's thunder has ended, the rain left behind only eases off. This value can be 0 - 100. (*Moved from* ``weatherOptions.stormVariation`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.storms.enableStormSounds
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Rain that sounds as strong as the storm: a soft patter in a drizzle, building to a roar in a downpour. Dust storms make the sound of blowing dust. (*Moved from* ``weatherOptions.enableStormSounds`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.storms.enableRainSurfaces
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Rain that sounds like what it falls on near you: ringing on metal, ticking on glass, pattering on leaves and plinking on water, duller on soft ground and
+    boxy on wood. Needs :confval:`weatherOptions.storms.enableStormSounds`. With Enhanced Sounds on, each surface's rain is also filtered; with it off, its
+    volume and pitch change instead. See :ref:`Rain on surfaces <rain-on-surfaces>`. (*Added 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.enableParticlePrecipitation
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Draws rain and snow as individual drops near the player, as many as the storm's strength calls for, in place of vanilla's sheets of falling rain. Rain and snow drift with the wind. Not used while a shader pack is in use. (*Moved from* ``weatherOptions.enableParticlePrecipitation`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.precipitationDensity
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    How many drops of particle rain and snow there are, and puffs of dust, as a percent of the most. Lower it if heavy rain or snow slows the game. The Particles video setting lowers it further: Decreased halves it, Minimal quarters it. This value can be 25 - 100. (*Moved from* ``weatherOptions.precipitationDensity`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.precipitationRange
+    :type: ``integer``
+    :default: ``14``
+    :no-contents-entry:
+
+    How far from the player, in blocks, particle rain, snow and dust are drawn. The drops are as dense at any range, so twice as far is four times as many drops to draw. Beyond the range the weather's fog stands in. The area is a circle around the player. This value can be 8 - 32. (*Default raised from 12 to 14, and the area made round rather than square, in 1.21.1-0.4.8*) (*Moved from* ``weatherOptions.precipitationRange`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.rainDropScale
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    How big particle rain drops are drawn, as a percent of their usual size. It changes only how the rain looks: drops fall and splash as before. This value can be 50 - 250. (*Moved from* ``weatherOptions.rainDropScale`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.rainTint
+    :type: ``integer``
+    :default: ``15``
+    :no-contents-entry:
+
+    How blue particle rain is, falling and running down windows: 0 is a nearly colorless pale gray, 100 a deep blue. The rain is lit as the world is, so it
+    is darker at night and in shade whatever its tint. This value can be 0 - 100. (*Added 1.21.1-0.4.7*) (*Moved from* ``weatherOptions.rainTint`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.snowflakeScale
+    :type: ``integer``
+    :default: ``100``
+    :no-contents-entry:
+
+    How big particle snowflakes are drawn, as a percent of their usual size. Larger flakes cost more to draw: twice the size is about four times the work. This value can be 50 - 200. (*Moved from* ``weatherOptions.snowflakeScale`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.enableDustStorms
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    With particle rain and snow on, a storm in a desert or badlands blows dust along the ground and thickens the fog, in place of the rain other biomes get. (*Moved from* ``weatherOptions.enableDustStorms`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.enableAfterRainDrips
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Water drips from the lowest leaves of trees, and from overhanging edges such as eaves, for a while after the rain stops, fewer and fewer as things dry.
+    Edges drip while it rains too. Works whether or not particle rain is on. (*Added 1.21.1-0.4.7*) (*Moved from* ``weatherOptions.enableAfterRainDrips`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.enableSnowOnSides
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    With particle snow on, snowflakes blown by the wind against the side of a wall, leaves or a tree trunk stick there for a moment before melting, as they
+    do on the ground. Off, they only settle on top of things. (*Added 1.21.1-0.4.7*) (*Moved from* ``weatherOptions.enableSnowOnSides`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.enableWindowStreaks
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    With particle rain on, rain drops on the outside of glass blocks and panes cling, then run down in short rushes, leaving a wet trail, as real drops do.
+    Where the glass ends over open air they drip off the edge; onto a sill or the wall below, they run off.
+    Windows facing the wind and open to the sky get the most; windows indoors or under eaves stay dry. Which blocks count as windows is the
+    ``dsurround:effects/windows`` block tag (glass blocks and panes), which a resource pack can add to. (*Added 1.21.1-0.4.7*) (*Moved from* ``weatherOptions.enableWindowStreaks`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.precipitation.gpuDrops
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Particle rain, snow and dust, and what they leave behind (snow flecks on the ground, rain on windows, damp spots), are shaped on the graphics card each
+    frame. The CPU only hands it what changed once a tick, instead of building every drop's shape every frame. They look the same either way, and it takes
+    much less of the CPU's time: in heavy rain at the High preset's range the frame's CPU time halved, and at the widest range the frame rate rose two to three times.
+    Turn this off if any of them look wrong, and please report it with your graphics card and driver. (*Added 26.3-5.3.0*)
+
+.. confval:: weatherOptions.sky.enableDynamicClouds
     :type: ``boolean``
     :default: ``true``
     :no-contents-entry:
@@ -1347,7 +1441,52 @@ weather effects turn themselves off if the Particle Rain or Simple Weather mod i
     low deck, darker underneath the thicker it is, that towers in a thunderstorm; lightning lights them from inside. Every player in a world sees the same
     clouds. Not used while a shader pack is in use, when clouds are turned off in Minecraft's Video Settings, or in dimensions that draw their own clouds (see
     ``dynamicClouds`` in :doc:`../schemas/dimensions`); Minecraft's clouds are drawn then. Also not used with Distant Horizons installed, which draws clouds
-    of its own (*1.21.1-0.4.9*; see :ref:`mods-that-replace-a-feature`). See :doc:`../features`. (*Added 1.21.1-0.4.8*)
+    of its own (*1.21.1-0.4.9*; see :ref:`mods-that-replace-a-feature`). See :doc:`../features`. (*Added 1.21.1-0.4.8*) (*Moved from* ``weatherOptions.enableDynamicClouds`` *in 26.3-5.3.0*)
+
+.. confval:: weatherOptions.sky.skyStyle
+    :type: ``string``
+    :default: ``"BLOCKY"``
+    :no-contents-entry:
+
+    How rainbows, moonbows and halos look. ``BLOCKY``: flat stripes, stepping in blocks around the bow or ring to suit the game; a rainbow is red, orange,
+    yellow, green, blue and violet. ``REALISTIC``: their colors worked out from how light passes through raindrops and ice, blending smoothly, the sky
+    brighter within a rainbow and a darker band between it and its second bow. (*Added 26.3-5.3.0*)
+
+.. confval:: weatherOptions.sky.enableRainbows
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    *Experimental*. As rain eases to a drizzle or stops with the sun low, a rainbow can show in the sky opposite the sun, fading as the shower moves on: red
+    outside, violet inside. After a strong storm a fainter second bow shows outside it, its colors reversed. At night, with the moon full or nearly so and
+    low, a faint, pale moonbow can show opposite the moon instead. Only where it rains rather than snows, and only in dimensions with the Overworld's sky.
+    :confval:`weatherOptions.sky.skyStyle` sets how they look. Not drawn while a shader pack is in use. ``/dsweather rainbow`` shows one whatever the
+    weather (see :doc:`../commands/commands`), and scripts can ask ``weather.isRainbow()``. (*Added 26.3-5.3.0*)
+
+.. confval:: weatherOptions.sky.rainbowChance
+    :type: ``integer``
+    :default: ``50``
+    :no-contents-entry:
+
+    How likely rain clearing with the sun (or a full moon) low is to leave a rainbow, as a percent. Every player in a world sees the same rainbows. This value
+    can be 0 - 100. (*Added 26.3-5.3.0*)
+
+.. confval:: weatherOptions.sky.enableHalos
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    *Experimental*. In cold biomes, under a clear sky, ice crystals in the air can ring the sun with a halo 22 degrees out, white with a faintly red inner edge, with a
+    bright sun dog level with the sun either side of it, which moves further out and fades as the sun climbs. They fade as clouds build, so with the dynamic
+    clouds on they show only on clear days, and not while it snows. :confval:`weatherOptions.sky.skyStyle` sets how they look. Every player in a world sees
+    the same halos. Not drawn while a shader pack is in use. (*Added 26.3-5.3.0*)
+
+.. confval:: weatherOptions.sky.haloChance
+    :type: ``integer``
+    :default: ``25``
+    :no-contents-entry:
+
+    How likely each quarter of a day of cold fair weather is to have a halo, as a percent. This value can be 0 - 100. (*Added 26.3-5.3.0*)
 
 .. confval:: weatherOptions.cloudDistance
     :type: ``integer``
@@ -1379,7 +1518,13 @@ fogOptions
         "enableBiomeFog": true,
         // Enable/disable weather fog effect
         // Default: true
-        "enableWeatherFog": true
+        "enableWeatherFog": true,
+        // Mist lying low over the ground in swamps and eerie biomes, drifting with the wind (in weatherOptions on Minecraft 1.21.11 and 1.21.1)
+        // Default: true
+        "enableGroundFog": true,
+        // How finely the ground fog is drawn. Fast costs least; Fabulous costs several times Fancy (in weatherOptions on Minecraft 1.21.11 and 1.21.1)
+        // Values: FAST, FANCY, FABULOUS, default: "FANCY"
+        "groundFogQuality": "FANCY"
       }
     }
 
@@ -1411,6 +1556,26 @@ fogOptions
 
     Enable/disable generation of fog when raining/snowing.
 
+.. confval:: fogOptions.enableGroundFog
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    *Experimental*. Mist lying low over the ground in swamps and eerie biomes, drifting with the wind. Which biomes have it is ``groundFog`` in
+    :doc:`../schemas/biomes`, and which dimensions ``groundFog`` in :doc:`../schemas/dimensions`. Not used while a shader pack is in use. See
+    :confval:`fogOptions.groundFogQuality` for how finely it is drawn. (*Added 1.21.1-0.4.9; before, turned off with the quality's* ``NONE``,
+    *which carries over*) (*Moved from* ``weatherOptions.enableGroundFog`` *in 26.3-5.3.0*)
+
+.. confval:: fogOptions.groundFogQuality
+    :type: ``string``
+    :default: ``"FANCY"``
+    :no-contents-entry:
+
+    How finely the ground fog is drawn. Possible selections are ``FAST``, ``FANCY``, and ``FABULOUS``. ``FAST`` draws it more coarsely and costs the
+    least; ``FABULOUS`` draws it most finely and costs several times as much as ``FANCY``. :confval:`fogOptions.enableGroundFog` turns it off.
+    (*Before 1.21.1-0.4.9 it also had* ``NONE``, *which turned ground fog off; an older* ``dsurround.json`` *with* ``NONE`` *loads with ground fog off
+    and the quality back at* ``FANCY``) (*Moved from* ``weatherOptions.groundFogQuality`` *in 26.3-5.3.0*)
+
 auroraOptions
 +++++++++++++
 
@@ -1427,8 +1592,8 @@ auroraOptions
         // Percent of nights with an aurora
         // Range: 0 - 100, default: 33
         "chance": 33,
-        // How auroras look: REALISTIC, modeled on real auroras, or CLASSIC, the original Dynamic Surroundings curtains (Minecraft 26.3)
-        // Values: CLASSIC, REALISTIC, default: "REALISTIC"
+        // How auroras look: REALISTIC, modeled on real auroras; CINEMATIC, stylized ribbons as in photographs and games; or CLASSIC, the original Dynamic Surroundings curtains (Minecraft 26.3)
+        // Values: CLASSIC, REALISTIC, CINEMATIC, default: "REALISTIC"
         "style": "REALISTIC",
         // Settings for the classic aurora (on Minecraft 1.21.11 and 1.21.1, maxBands is directly in auroraOptions)
         "classic": {
@@ -1447,6 +1612,12 @@ auroraOptions
           // A bright moon washes out faint auroras, as it does the real ones
           // Default: true
           "moonWashout": true
+        },
+        // Settings for the cinematic aurora (Minecraft 26.3)
+        "cinematic": {
+          // How finely the cinematic aurora is drawn: FAST at half the screen's size (the default: a quarter of the cost, its rays a little softer), FANCY at the screen's size
+          // Values: FAST, FANCY, default: "FAST"
+          "quality": "FAST"
         }
       }
     }
@@ -1471,7 +1642,8 @@ auroraOptions
     :no-contents-entry:
 
     How auroras look. ``REALISTIC``: modeled on real auroras, arcs of light high in the sky with their colors and rays, changing through the night, and now and then a storm
-    overhead. ``CLASSIC``: the original Dynamic Surroundings curtains of light. (*Added 26.3-5.1.0*)
+    overhead. ``CINEMATIC``: the stylized ribbons of photographs and games, saturated green and violet, sweeping across the sky and livelier on active nights
+    (*26.3-5.3.0*). ``CLASSIC``: the original Dynamic Surroundings curtains of light. (*Added 26.3-5.1.0*)
 
 .. confval:: auroraOptions.classic.maxBands
     :type: ``integer``
@@ -1502,6 +1674,14 @@ auroraOptions
     :no-contents-entry:
 
     A bright moon lights the sky, and faint auroras are lost against it, as real ones are; bright ones still show. Strongest with a full moon high in the sky. (*Added 26.3-5.1.0*)
+
+.. confval:: auroraOptions.cinematic.quality
+    :type: ``string``
+    :default: ``"FAST"``
+    :no-contents-entry:
+
+    How finely the cinematic aurora is drawn. ``FAST``: at half the screen's size, its rays a little softer. ``FANCY``: at the screen's size, for about four times the
+    cost (about 6 ms a frame at 1920x1080 on a mid-range graphics card, against 1.5 at ``FAST``). The High preset sets ``FANCY``, Low and Medium ``FAST``. (*Added 26.3-5.3.0*)
 
 worldActorOptions
 +++++++++++++++++
@@ -1606,7 +1786,18 @@ musicManagerOptions
         "replaceMusicManager": true,
         // Reduce the wait time between music plays by a percentage
         // Range: 0 - 100, default: 0
-        "reduceWaitTime": 0
+        "reduceWaitTime": 0,
+        // Enables playing biome background music while in creative
+        // (Minecraft 26.3; in soundOptions on 1.21.11 and 1.21.1)
+        // Default: false
+        "playBiomeMusicWhileCreative": false,
+        // Adds the creative music to the songs that can play while not in creative
+        // Default: false
+        "playCreativeMusicWhileSurvival": false,
+        // Enables display of toast messages for credited music
+        // (Minecraft 26.3; in soundOptions on 1.21.11 and 1.21.1)
+        // Default: true
+        "displayToastMessagesForMusic": true
       }
     }
 
@@ -1623,6 +1814,31 @@ musicManagerOptions
     :no-contents-entry:
 
     Reduces the amount of time to wait between music plays. This value is a percentage, and is independent of the modded music manager. By default play interval will not be reduced.
+
+.. confval:: musicManagerOptions.playBiomeMusicWhileCreative
+    :type: ``boolean``
+    :default: ``false``
+    :no-contents-entry:
+
+    Normally when a player is in creative mode the music that is played is for the creative session. Enabling this feature will allow the regular biome music to play as if the player was not in creative mode.
+    See :doc:`../misc/music`. (*Moved from* ``soundOptions.playBiomeMusicWhileCreative`` *in 26.3-5.3.0; still there on 1.21.11 and 1.21.1*)
+
+.. confval:: musicManagerOptions.playCreativeMusicWhileSurvival
+    :type: ``boolean``
+    :default: ``false``
+    :no-contents-entry:
+
+    Adds Minecraft's creative music to the music that can play in survival and adventure mode, chosen alongside the biome's music rather than in place of it.
+    Only where the game has creative music, which is the Overworld; in a biome with no music of its own (plains, for example), Minecraft's usual Overworld
+    music joins the choices beside it. Scripts read this setting with ``global.playCreativeMusic()``. See :doc:`../misc/music`. (*Added 26.3-5.3.0*)
+
+.. confval:: musicManagerOptions.displayToastMessagesForMusic
+    :type: ``boolean``
+    :default: ``true``
+    :no-contents-entry:
+
+    Controls whether a toast popout will be displayed when playing music that required attribution. On Minecraft 1.21.11 and 26.3, when Minecraft's *Music Toast*
+    option shows toasts, its toast is used instead. (*Moved from* ``soundOptions.displayToastMessagesForMusic`` *in 26.3-5.3.0; still there on 1.21.11 and 1.21.1*)
 
 diagnostics
 +++++++++++
@@ -1644,7 +1860,7 @@ and :confval:`generalOptions.registerCommands`; values set there are carried ove
         // Enable/disable filtering display of tags in the diagnostics overlay
         // Default: true
         "filteredTagView": true,
-        // Play your own Simple Voice Chat voice back to you, with enhanced sound processing, for testing
+        // Play your own Simple Voice Chat or Plasmo Voice voice back to you, with enhanced sound processing, for testing
         // Default: false
         "voiceChatHearSelf": false,
         // Fixes for problems other mods cause, each of which can be turned off should it cause a problem of its own
@@ -1684,7 +1900,7 @@ and :confval:`generalOptions.registerCommands`; values set there are carried ove
     :default: ``false``
     :no-contents-entry:
 
-    *Experimental*. For testing :confval:`enhancedSounds.enableVoiceChatProcessing` without a second player: plays the player's own Simple Voice Chat voice back to them, from their head, with reverb and the other effects. Only while the player is transmitting, and only while enhanced sound processing is on. Use headphones, or the speakers will feed back into the microphone. The playback is slightly delayed, which can sound like a short echo. Takes effect immediately. (*Added 1.21.1-0.4.7*)
+    *Experimental*. For testing :confval:`enhancedSounds.enableVoiceChatProcessing` without a second player: plays the player's own Simple Voice Chat or Plasmo Voice voice back to them, from their head, with reverb and the other effects. Only while the player is transmitting, and only while enhanced sound processing is on. Use headphones, or the speakers will feed back into the microphone. The playback is slightly delayed, which can sound like a short echo. Takes effect immediately. (*Added 1.21.1-0.4.7*)
 
 Guards
 ~~~~~~
@@ -1716,6 +1932,24 @@ Settings from earlier versions that have moved or no longer exist. Values of mov
 
     *   - Setting
         - Status
+    *   - ``weatherOptions.enableStormSimulation``, ``minStormIntensity``, ``maxStormIntensity``, ``stormVariation``, ``enableStormSounds``
+        - Moved into ``weatherOptions.storms`` in 26.3-5.3.0 (:confval:`weatherOptions.storms.enableStormSimulation` and so on)
+    *   - ``weatherOptions.enableParticlePrecipitation``, ``precipitationDensity``, ``precipitationRange``, ``rainDropScale``, ``rainTint``,
+          ``snowflakeScale``, ``enableDustStorms``, ``enableAfterRainDrips``, ``enableSnowOnSides``, ``enableWindowStreaks``
+        - Moved into ``weatherOptions.precipitation`` in 26.3-5.3.0 (:confval:`weatherOptions.precipitation.enableParticlePrecipitation` and so on)
+    *   - ``soundOptions.ambientVolumeScaling``
+        - Replaced in 26.3-5.3.0 by :confval:`soundOptions.categoryVolumes.biomes`, :confval:`soundOptions.categoryVolumes.animals` and
+          :confval:`soundOptions.categoryVolumes.blockAmbience`, which each take its value
+    *   - ``weatherOptions.enableDynamicClouds``
+        - Moved to :confval:`weatherOptions.sky.enableDynamicClouds` in 26.3-5.3.0
+    *   - ``soundOptions.playBiomeMusicWhileCreative``
+        - Moved to :confval:`musicManagerOptions.playBiomeMusicWhileCreative` in 26.3-5.3.0
+    *   - ``soundOptions.displayToastMessagesForMusic``
+        - Moved to :confval:`musicManagerOptions.displayToastMessagesForMusic` in 26.3-5.3.0
+    *   - ``weatherOptions.enableGroundFog``
+        - Moved to :confval:`fogOptions.enableGroundFog` in 26.3-5.3.0
+    *   - ``weatherOptions.groundFogQuality``
+        - Moved to :confval:`fogOptions.groundFogQuality` in 26.3-5.3.0; its ``NONE``, from before 1.21.1-0.4.9, turns :confval:`fogOptions.enableGroundFog` off
     *   - ``logging``
         - Renamed ``diagnostics`` in 1.21.1-0.4.8; ``logging.enableDebugLogging`` is now :confval:`diagnostics.enableDebugLogging`, and so on
     *   - ``logging.enableModUpdateChatMessage``

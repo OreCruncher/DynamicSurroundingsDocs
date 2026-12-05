@@ -8,7 +8,11 @@ Dynamic Surroundings modifies the biome property, enabling the ability of choosi
 evaluates whether a given piece of music can play. For example, a music selection can be configured to be eligible for play at specific times of day, certain biomes,
 or any other criteria that can be made.
 
-If there happens to be background music configured for a biome *natively*, that music is also added to the possible list of candidates.
+If there happens to be background music configured for a biome *natively*, that music is also added to the possible list of candidates. A biome with no music of
+its own (plains, for example) plays its dimension's music, such as Minecraft's usual Overworld music, only when none of the configured music can play.
+
+*Since 26.3-5.3.0*, the music Minecraft provides for a biome is listed with the configured music in ``/dsdump biomes`` and the diagnostics, under the comment
+"Game music", with the conditions it plays under. It is added after every rule in ``biomes.json``, so a rule with ``clearSounds`` does not remove it.
 
 Any music that is eligible for play are gathered into a weight table. A random selection is made from this table, and the result is what is provided to the music
 manager for play. The selection is kept until it is time to start the next track, or the player moves to a different biome.
@@ -82,12 +86,17 @@ These settings in the mod configuration affect music. See :doc:`../config/modcon
         - Replaces Minecraft's music manager with the Dynamic Surroundings version. This is needed for the ``/dsmm`` commands. With Minecraft's music manager, Dynamic Surroundings
           music is still selected, but a new selection is made each time the music manager asks rather than being kept until the next track starts. Requires a restart.
           Default is ``true``.
-    *   - :confval:`soundOptions.playBiomeMusicWhileCreative`
+    *   - :confval:`musicManagerOptions.playBiomeMusicWhileCreative`
         - In creative mode Minecraft plays its creative music instead of biome music. Enabling this plays biome music, including Dynamic Surroundings music, as if the player
-          were not in creative mode. Default is ``false``.
-    *   - :confval:`soundOptions.displayToastMessagesForMusic`
+          were not in creative mode. Default is ``false``. On Minecraft 1.21.11 and 1.21.1 it is ``soundOptions.playBiomeMusicWhileCreative``.
+    *   - :confval:`musicManagerOptions.playCreativeMusicWhileSurvival`
+        - The reverse: in survival and adventure mode, Minecraft's creative music is added to the music that can play, chosen alongside the biome's music. Only in the
+          Overworld, the one dimension with creative music. In a biome with no music of its own, Minecraft's usual Overworld music is added beside it, so the two share
+          the choice. Useful for hearing a resource pack's creative music without leaving survival. Default is ``false``. *Since 26.3-5.3.0*
+    *   - :confval:`musicManagerOptions.displayToastMessagesForMusic`
         - Displays a toast with the title and author of a track when it starts, if a title and credits are defined for it in ``sounds.json`` (see :doc:`../schemas/sounds`). Requires the
-          music manager to be replaced. On Minecraft 1.21.11, when Minecraft's *Music Toast* option shows toasts, its toast is used instead. Default is ``true``.
+          music manager to be replaced. On Minecraft 1.21.11 and 26.3, when Minecraft's *Music Toast* option shows toasts, its toast is used instead. Default is ``true``.
+          On Minecraft 1.21.11 and 1.21.1 it is ``soundOptions.displayToastMessagesForMusic``.
 
 The volume of music is controlled by the *Music* slider in Minecraft's *Music & Sounds* options.
 

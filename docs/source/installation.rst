@@ -101,14 +101,26 @@ Works With
     *   - Mod
         - What changes
     *   - `Serene Seasons <https://modrinth.com/mod/serene-seasons>`_
-        - Seasons change the temperature, and so effects that depend on it, such as frost breath, whether it rains or snows, and some biome sounds. The current season
-          is available to scripts in the ``season`` namespace. See :doc:`scripting/functions`.
+        - Seasons change the temperature, and so effects that depend on it, such as frost breath and whether it rains or snows, and scripts can ask the season.
+          See :doc:`mods/sereneseasons`.
+    *   - `Ecliptic Seasons <https://modrinth.com/mod/ecliptic-seasons>`_ (`Fabric <https://modrinth.com/mod/ecliptic-seasons-fabricated>`_)
+        - Its solar terms set the season, rain or snow, and the temperature; its lighter rain and snow fall lighter here too, and effects that follow the day
+          follow its longer and shorter days. It plays seasonal sounds and particles of its own alongside Dynamic Surroundings'. When Serene Seasons is installed
+          as well, Serene Seasons is used. See :doc:`mods/eclipticseasons`. (*Added 26.3-5.3.0*)
     *   - `Presence Footsteps <https://modrinth.com/mod/presence-footsteps>`_
         - Presence Footsteps provides detailed footstep sounds of its own, so Dynamic Surroundings' footstep accents and rustling when walking through plants are turned
           off to avoid playing twice.
     *   - `Simple Voice Chat <https://modrinth.com/plugin/simple-voice-chat>`_ (2.6.27+ on 26.3, 2.6.24+ otherwise)
         - The voices of nearby players get the same reverb, occlusion, and air absorption as other sounds. See :confval:`enhancedSounds.enableVoiceChatProcessing`.
           (*Added 1.21.1-0.4.7, experimental*)
+    *   - `Plasmo Voice <https://modrinth.com/plugin/plasmo-voice>`_ (2.2.0-beta.4+ on 26.3)
+        - The voices of nearby players get the same reverb, occlusion, and air absorption as other sounds, and its own occlusion is held off while they do.
+          See :doc:`mods/plasmovoice`. (*Added 26.3-5.3.0*)
+
+.. note::
+
+    Other mods that add biome or seasonal ambience play their sounds alongside Dynamic Surroundings' own. That usually works well, but with several such mods the
+    soundscape can get busy. Any sound can be turned down or blocked in Dynamic Surroundings' sound settings, by its name.
 
 .. _mods-that-replace-a-feature:
 
@@ -142,7 +154,7 @@ The ``/dsconflicts`` command lists what is turned off in the current session.
     *   - `LambDynamicLights <https://modrinth.com/mod/lambdynamiclights>`_ or RyoamicLights
         - The light from burning mobs' flames, as it already lights burning mobs. The flames themselves stay. (*Added 1.21.1-0.4.8*)
     *   - `Distant Horizons <https://modrinth.com/mod/distanthorizons>`_
-        - The dynamic clouds (:confval:`weatherOptions.enableDynamicClouds`), as it turns Minecraft's clouds off and draws clouds of its own. (*Added 1.21.1-0.4.9*)
+        - The dynamic clouds (:confval:`weatherOptions.sky.enableDynamicClouds`), as it turns Minecraft's clouds off and draws clouds of its own. (*Added 1.21.1-0.4.9*)
 
 Shader Packs
 ~~~~~~~~~~~~
@@ -152,8 +164,8 @@ is in use, the effects that draw with Dynamic Surroundings' own shaders are not 
 snow, dust storms, ground fog, window frost, auroras, and the light cast by fireflies and flame jets. Burning mobs keep Minecraft's fire, and no footprints are left,
 tracked footprints included (*1.21.1-0.4.8*). Minecraft's own clouds are drawn in place of the dynamic clouds; how they look, and whether they show at all, is then
 up to the shader pack and its settings. On Minecraft 1.21.1, Minecraft's own lightning bolts are drawn in place of the branching lightning (*1.21.1-0.4.8*); from
-1.21.11 the branching lightning is drawn, with the shader pack's look (*1.21.11-5.0.0*). Neither aurora style is shown, and no apparitions appear
-(*26.3-5.2.0*).
+1.21.11 the branching lightning is drawn, with the shader pack's look (*1.21.11-5.0.0*). No aurora style is shown, and no apparitions appear
+(*26.3-5.2.0*). Rainbows, halos, and sun dogs aren't drawn either (*26.3-5.3.0*).
 
 This is on purpose, and these effects stay off however they are set in the configuration. *Since 26.3-5.2.0*, ``/dsconflicts`` lists the ones switched on in
 the configuration while a shader pack is in use; before, it didn't, as a shader pack isn't a mod.
@@ -180,10 +192,12 @@ Dynamic Surroundings includes configuration for the following mods, such as biom
 is installed.
 
 * Biomes O' Plenty
+* Incendium (*since 26.3-5.3.0*)
 * Nature's Spirit
 * Profundis
 * Promenade
 * Serene Seasons
+* Terralith (*since 26.3-5.3.0*)
 * Twilight Forest
 
 Other mods can be supported by a resource pack, or by the mod itself; see :doc:`packs/layout`.

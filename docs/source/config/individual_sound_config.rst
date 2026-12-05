@@ -19,9 +19,17 @@ The **Individual Sound Configuration** screen will list *all* sounds that have b
 Each row lists a sound's :term:`resource location <Resource Location>` ID followed by its controls. Hovering over a row displays a tooltip with information about the sound, such as the mod or resource pack that
 provides it, its sound category, its subtitle, and any credits. Hovering over one of the row's controls adds help text for that control to the tooltip.
 
-If the resource location ID of the sound is known, it can be entered into the search box. All sounds matching the criteria will be listed.  Referencing the image above, the list was filtered to those sounds that
-have ``biome.f`` in the ID. To filter by mod ID, enter in the mod ID (ex, ``dsurround``), or even if the name is not specifically known text can be entered in an attempt to locate (ex, ``zombie``).
-Searches ignore case. The search text can also be a regular expression (ex, ``^minecraft:entity\.(cow|sheep)``); if it is not a valid regular expression, it is matched as plain text.
+Words typed into the search box find the sounds whose ID, mod name, or subtitle has all of them (ex, ``owl``, ``creaking``, ``zombie step``). Searches ignore
+case. The search text can also be a regular expression matched against the ID (ex, ``^minecraft:entity\.(cow|sheep)``); if it is not a valid regular expression,
+it is matched as words.
+
+*Since 26.3-5.3.0*, buttons above the list narrow it further:
+
+* **Mod**: only one mod's sounds, picked from a list of every mod with sounds, which has a search of its own.
+* **State**: only sounds that are changed, blocked, culled, or not at 100% volume.
+* **Category**: only the sounds on one of Minecraft's volume sliders, or in one of Dynamic Surroundings' category volumes.
+
+A count shows how many sounds are listed, and **Clear** shows them all again.
 
 .. list-table:: Row Controls
     :widths: auto

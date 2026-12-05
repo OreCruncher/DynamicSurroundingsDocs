@@ -31,10 +31,25 @@ below do this with ``dsurround_seasons`` and ``dsurround_ex``.
 
 ``sounds.json`` is placed in the regular location required by Minecraft (``assets/<namespace>/sounds.json``).
 
+.. _pack-credits:
+
 For Resource packs I recommend adding a ``CREDITS.md`` file that contains any attribution and license information related to the sounds within. This ensures that attribution information
 will be included within the resource pack distribution. If the resource pack is checked into GitHub or some other resource control system, the documentation will be immediately
 available for viewing. Additionally, make sure to add the extended markup to ``sounds.json`` so that this information would be viewable in game using the **Individual Sound Configuration** menu.
 See :doc:`../schemas/sounds` for more information.
+
+*Since 26.3-5.3.0*, the mod's *Attributions* screen (see Sound credits in :doc:`../features`) shows the credits of every active resource pack and mod that
+has a credits file where it looks:
+
+* A resource pack: ``CREDITS.md`` (or ``credits.md``) at the root of the pack, beside ``pack.mcmeta``. Failing that, ``assets/<namespace>/credits.md``. The
+  pack is listed by its title.
+* A mod: ``assets/<mod id>/credits.md``, listed by the mod's name. The name must be lower case here, as Minecraft allows only lower case in resource paths.
+  A file at the root of a mod's jar isn't read.
+
+Only active packs are listed, highest priority first, and a file identical to one already listed is shown once. The file is Markdown, read by the mod's own
+renderer: headings, paragraphs, ``**bold**``, ``*italic*``, links (each on one line), one level of bullets, and block quotes. As in standard Markdown, a single
+line break inside a paragraph becomes a space; end a line with two spaces to keep the break. Unlike standard Markdown, ``__text__`` underlines rather than
+bolds. What it can't read is shown as written, so inline code (backticks), numbered lists, tables and images appear as raw text.
 
 The on disk configuration layout is a bit different than resource pack or mod. Configuration files would be placed into the ``./minecraftinstance/config/dsurround/configs`` directory. Within
 that folder, there will be subfolders using the name of a mod. In the image to the left, the mod in question is ``dsurround``. A given subfolder will only be processed if that mod is loaded.

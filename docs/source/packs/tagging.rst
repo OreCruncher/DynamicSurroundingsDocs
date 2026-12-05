@@ -110,7 +110,7 @@ Block Tags
     *   - ``dsurround:effects/straw_step``
         - Like ``brush_step``, but with a drier, straw-like sound. Used for blocks such as sugar cane, dead bushes, and hay. Takes priority over ``brush_step``.
     *   - ``dsurround:effects/watery_step``
-        - Blocks that make a splashing sound when walked on, such as lily pads. Waterlogged blocks already do this and do not need to be tagged.
+        - Blocks that make a splashing sound when walked on, such as lily pads. Water over the feet already splashes, so waterlogged blocks do not need to be tagged.
     *   - ``dsurround:effects/heat_producers``
         - Blocks that are hot enough to produce steam from nearby water, such as lava and magma blocks.
     *   - ``dsurround:effects/steam_producers``
@@ -120,7 +120,24 @@ Block Tags
     *   - ``dsurround:effects/soul_skull_flames``
         - Skulls whose eyes burn with blue soul fire, such as the wither skeleton skull. (*Added 1.21.1-0.4.8*)
     *   - ``dsurround:effects/rain_absorbing``
-        - Blocks that show damp spots where particle rain lands, such as dirt, sand, snow, wool, and hay. (*Added 1.21.1-0.4.7; snow added 1.21.1-0.4.8*)
+        - Blocks that show damp spots where particle rain lands, such as dirt, sand, snow, wool, and hay. *Since 26.3-5.3.0* rain also sounds dull on them, as on
+          soft ground. (*Added 1.21.1-0.4.7; snow added 1.21.1-0.4.8*)
+    *   - ``dsurround:effects/not_roofs``
+        - Blocks overhead that count as no roof at all, for the weather or for being inside: leaves, fences, fence gates, and walls. (*Added 26.3-5.3.0*)
+    *   - ``dsurround:effects/open_roofs``
+        - Blocks overhead that keep out the rain and wind but don't count as being inside, so the biome is still heard under them: glass
+          (``#c:glass_blocks``). A block in both tags is a roof for the weather. (*Added 26.3-5.3.0*)
+    *   - ``dsurround:effects/rain_on_metal``
+        - Blocks rain rings on, as on metal, that don't sound like metal when walked on, such as cauldrons. Blocks with a metal sound type (iron, copper,
+          netherite, anvils, lanterns, chains) need no tag, nor does a block whose mod gives it a sound type of its own that steps like one of those. A
+          mod's own metal step sound says nothing, so its blocks need the tag. (*Added 26.3-5.3.0*)
+    *   - ``dsurround:effects/rain_on_glass``
+        - Blocks rain ticks on, as on glass: glass blocks and panes. Blocks that sound like glass or amethyst, such as ice, need no tag. (*Added 26.3-5.3.0*)
+    *   - ``dsurround:effects/rain_on_leaves``
+        - Blocks rain patters on, as on leaves: leaves, leaf litter, big dripleaf, and lily pads. (*Added 26.3-5.3.0*)
+    *   - ``dsurround:effects/rain_on_wood``
+        - Blocks rain sounds boxy on, as on wood, that don't sound like wood, such as mangrove roots and bamboo. Blocks with a wood sound type need no tag.
+          (*Added 26.3-5.3.0*)
     *   - ``dsurround:effects/dust_sources``
         - Blocks that dust storms pick up dust from. The dust takes the color of the block. (*Added 1.21.1-0.4.7*)
     *   - ``dsurround:effects/fog_canopy``
@@ -249,7 +266,7 @@ only be in one of these tags; if it is in more than one, the first in the table 
 a spear or a trident; drunk with a potion's contents; carrying arrows to fire; what its tool mines (an axe's blocks, a pickaxe's, a shovel's or a hoe's);
 or dealing damage as a weapon, which makes it a sword. So most modded tools and weapons get the right sounds without being tagged. A tag still comes first,
 so a pack can put any item where it likes, and only a tag makes an item a book. Items in the ``c:tools/mining_tool`` (or ``c:tools/mining_tools``) convention
-tag that nothing else claims are treated as tools.
+tag that nothing else claims are treated as tools, and *since 26.3-5.3.0* so are wrenches (``c:tools/wrench``).
 
 .. note::
 
@@ -283,7 +300,34 @@ tag that nothing else claims are treated as tools.
     *   - ``dsurround:effects/is_sword``
         - Swords
     *   - ``dsurround:effects/is_tool``
-        - Other tools, such as hoes, shovels, and fishing rods
+        - Other tools, such as hoes, shovels, fishing rods, and wrenches
+
+*Since 26.3-5.3.0*, these item tags put a piece of armor in a family, which gives the sound of its wearer's steps, and its sound when selected on the hotbar
+or swung (see :doc:`../features`). Armor in none of them is sorted by the equip sound it uses: leather's, chain's, iron's, gold's or copper's (plate),
+diamond's (crystal), or netherite's (heavy), so modded armor reusing one of Minecraft's equip sounds needs no tagging. A tag comes first, for armor whose equip
+sound says the wrong thing or is its mod's own, or for armor with no equip sound at all, which is silent until a tag puts it in a family. Armor in no
+family keeps its own equip sound. ``/dsdump items`` lists the modded armor in none, and the armor with no equip sound.
+
+.. list-table::
+    :widths: auto
+    :align: center
+    :header-rows: 1
+
+    *   - Tag
+        - Armor
+    *   - ``dsurround:effects/is_leather_armor``
+        - Leather, cloth, wool, and other soft armor
+    *   - ``dsurround:effects/is_chain_armor``
+        - Chain mail
+    *   - ``dsurround:effects/is_plate_armor``
+        - Metal plate: iron, gold, copper, and the like
+    *   - ``dsurround:effects/is_crystal_armor``
+        - Gem and crystal armor, such as diamond
+    *   - ``dsurround:effects/is_heavy_armor``
+        - Heavy armor, such as netherite
+
+Each family's sounds are the sound factories ``dsurround:armor.<family>.step`` and ``dsurround:armor.<family>.equip``, which a resource pack can change (see
+:doc:`../schemas/sound_factories`).
 
 These item tags control the compass and clock overlays (see :doc:`../config/modconfiguration`):
 

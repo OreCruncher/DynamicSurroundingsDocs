@@ -54,7 +54,7 @@ The schema for a rule entry is as follows:
         - Any array of 0 or more traits that are to be added to a biome. During configuration, Dynamic Surroundings will apply traits to all biomes before applying the ``biomeSelector`` script. See :doc:`../scripting/biometraits`. (*Deprecated 1.21.1-0.4.7*: use biome tag files instead, see :doc:`../packs/tagging`. Traits from a rule are only added after Dynamic Surroundings has guessed a biome's missing traits, so they can't replace a wrong guess, and a warning is logged for each file that uses them.)
     *   - clearSounds
         - Boolean
-        - Clears any sound effects that have been configured by prior rules. Default is ``false``.
+        - Clears any sound effects that have been configured by prior rules. Default is ``false``. The music Minecraft provides for the biome is added after every rule, so it is not cleared (see :doc:`../misc/music`).
     *   - resetFogColor
         - Boolean
         - Resets the Dynamic Surroundings fog coloration. Fog color will be the value defined by Minecraft or any other data pack that supplied fog color. Default is ``false``. (*Added 1.21.1-0.4.3*)
@@ -66,7 +66,7 @@ The schema for a rule entry is as follows:
         - How thick the biome's fog is. Possible values are ``none``, ``light``, ``normal``, ``medium``, and ``heavy``. Default is ``null`` meaning no setting, which results in ``none``. Requires the *Biome fog* setting in :doc:`../config/modconfiguration` (:confval:`fogOptions.enableBiomeFog`).
     *   - groundFog
         - String
-        - How thick the mist lying low over the ground is in the biome. Possible values are the same as ``fogDensity``. Default is ``null`` meaning no setting, which results in ``none`` (no ground fog). Ground fog also depends on the time of day, wind, and rain, and only forms in dimensions where it is enabled (see :doc:`dimensions`). Controlled by the *Ground fog* setting in :doc:`../config/modconfiguration` (:confval:`weatherOptions.enableGroundFog`). (*Added 1.21.1-0.4.7*)
+        - How thick the mist lying low over the ground is in the biome. Possible values are the same as ``fogDensity``. Default is ``null`` meaning no setting, which results in ``none`` (no ground fog). Ground fog also depends on the time of day, wind, and rain, and only forms in dimensions where it is enabled (see :doc:`dimensions`). Controlled by the *Ground fog* setting in :doc:`../config/modconfiguration` (:confval:`fogOptions.enableGroundFog`). (*Added 1.21.1-0.4.7*)
     *   - additionalSoundChance
         - Double
         - The chance that a sound of type ADDITION will play, checked every 4 ticks (5 times a second). Default is ``0.004``.

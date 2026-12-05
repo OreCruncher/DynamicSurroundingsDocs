@@ -103,12 +103,14 @@ before the recording itself. It fits in one Discord message. It is also saved in
 
 The summary is made from the recording, so it holds nothing the recording doesn't (see :ref:`jfr-privacy`). It gives:
 
-* The Dynamic Surroundings version, the mod loader, how many mods are installed, and the Java and operating system versions.
+* The Dynamic Surroundings version, the mod loader and its version (*added 26.3-5.3.0*), how many mods are installed, and the Java and operating system
+  versions.
 * The graphics card and its driver, the window's size, the graphics setting, the render distance, VSync and the frame rate limit, and whether a shader pack
   is in use.
 * The frame rate and how long frames took, including the slowest.
 * How long each of Dynamic Surroundings' effects took to draw, and its share of drawing a frame, the costliest first.
 * How long Dynamic Surroundings' tick handlers took, and which took longest.
+* What Dynamic Surroundings' block and biome queries cost, a block or lookup at a time. (*Added 26.3-5.3.0*)
 * Java's garbage collection pauses.
 * Any of Dynamic Surroundings' hooks into the game's code that didn't apply, features standing aside for another mod, and the settings changed from their
   defaults.
@@ -122,29 +124,41 @@ Privacy
 
 .. note::
 
-    Recordings made with ``/dsprofile`` are meant to be shared, so personal information is left out of them. They do not include:
+    Recordings made with ``/dsprofile`` are meant to be shared, so personal information is left out of them. A recording keeps only the kinds of
+    information known to hold none, and leaves out anything else, such as what another mod records, or what a second recording running at the same time,
+    such as Minecraft's own ``/jfr``, asks for. (*Changed 26.3-5.3.0*) They do not include:
 
     * The command line the game was started with, which holds the Minecraft account's name, its ID, and its access token.
     * Environment variables, Java's system and security properties, and the computer's other running processes.
     * Network addresses and traffic, including the server's address, and certificates.
-    * Which files were read or written, the folders that libraries and Java agents were loaded from, and the text of errors, which often holds folder paths.
+    * Which files were read or written, the folders that libraries and Java agents were loaded from, the text of errors, which often holds folder paths,
+      and Java's text settings, which launchers often set to folders. (*Text settings left out 26.3-5.3.0*)
     * The operating system's full description, which on some systems holds the computer's name.
+    * Where the player is in a world, and the name of the world's save folder. (*Added 26.3-5.3.0*)
 
-    The path of the home folder is redacted wherever it appears, so a folder such as ``C:\Users\Alex`` reads as ``C:\Users\****``.
+    Folder paths are redacted wherever they appear, each character replaced with ``*``. The home folder's name is redacted in whatever form it is
+    written, so ``C:\Users\Alex`` reads as ``C:\Users\****``. The game directory, the temporary folder, and the folders the mods' files are in are
+    redacted whole, so only a mod file's own name is left, such as ``sodium-0.7.0.jar``. (*Changed 26.3-5.3.0: before, only the home folder was
+    redacted*)
 
     What a recording does have:
 
     * The processor, memory, graphics card and its driver version, operating system and its version, and Java version.
-    * The Dynamic Surroundings version, the mod loader, how many mods are installed, the graphics setting, render distance, and whether a shader pack is in use.
+    * The Dynamic Surroundings version, the mod loader and its version, how many mods are installed, the graphics setting, render distance, and whether a
+      shader pack is in use.
+    * Each installed mod's ID and version, such as ``sodium 0.7.0``, and nothing else about it: not its name, its authors, or where its file is.
+      (*Added 26.3-5.3.0*)
     * The window's size, VSync and the frame rate limit, how long each frame took, and how long drawing it took. (*Added 1.21.1-0.4.8*)
     * Dynamic Surroundings' settings (any that hold text are left out), which of its hooks into the game's code applied, and which of its features stand
       aside for another mod, naming that mod. (*Added 1.21.1-0.4.8*)
     * How long Dynamic Surroundings' effects took to draw, and how long each of its tick handlers took every tick. (*Tick handlers added 1.21.1-0.4.8*)
     * How often random block effects looked at blocks, started effects, and played sounds at each distance from the player, by distance only.
       (*Added 1.21.1-0.4.8*)
+    * How many blocks the block scanner, sound rays, and random block effects looked at, how many biome, temperature, and precipitation lookups were
+      made (including those a seasons mod such as Serene Seasons answers), and how long they took, as counts and times only, with no positions. A
+      modpack that makes one kind of query slower shows here. (*Added 26.3-5.3.0*)
     * What each part of the game, and each mod, was doing and how long it took. The names of the mods' code show which mods are installed.
-    * The folder paths of the game and its mods, with the home folder redacted. A game installed outside the home folder, such as in ``D:\Games``, keeps
-      that path.
+    * The names of the mods' files, without the folders they are in. (*Folders redacted 26.3-5.3.0*)
 
 .. _jfr-other-ways:
 

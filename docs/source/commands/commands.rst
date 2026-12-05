@@ -44,7 +44,7 @@ should return ``true``.
 /dsweather <subcommand>
 -----------------------
 
-Shows and overrides the simulated storm strength, wind, ground fog, window frost, and clouds, and strikes lightning. Intended for testing and for seeing how weather of a given strength looks; it only changes
+Shows and overrides the simulated storm strength, wind, ground fog, window frost, clouds, and rainbows, and strikes lightning. Intended for testing and for seeing how weather of a given strength looks; it only changes
 what the client sees and hears, and does not affect game mechanics. Overrides stay in place until cleared or the player disconnects. Running ``/dsweather`` with no
 subcommand reports the current storm: its strength band, its strength as a percent of full strength, and the game's own rain level. (*Added 1.21.1-0.4.7*)
 
@@ -91,6 +91,13 @@ subcommand reports the current storm: its strength band, its strength as a perce
     *   - lightning \[ground | spider | sheet]
         - Strikes lightning ahead of the player, whatever the weather: a bolt to the ground (the default), spider lightning crawling under the cloud base, or a
           flash hidden in the cloud. Says so instead if the lightning is turned off (see :confval:`scaryContent.enableLightning`). (*Added 1.21.1-0.4.8*)
+    *   - rainbow
+        - Reports whether rainbows follow the weather or one is shown by this command. (*Added 26.3-5.3.0*)
+    *   - rainbow \<0-100> \[primary]
+        - Shows a rainbow at the given strength, as a percent, whatever the weather, opposite the sun while it is low (or a moonbow opposite a low moon). With
+          ``primary``, without its second bow. Nothing shows with :confval:`weatherOptions.sky.enableRainbows` off. (*Added 26.3-5.3.0*)
+    *   - rainbow clear
+        - Lets the weather decide on rainbows again. (*Added 26.3-5.3.0*)
 
 /dsconfig preset [name]
 -----------------------
@@ -107,17 +114,20 @@ for example, particle rain and snow when Particle Rain is installed. If nothing 
 in the diagnostic overlay. See :ref:`mods-that-replace-a-feature` for the mods involved. (*Added 1.21.1-0.4.7*)
 
 While a shader pack is in use, it also lists the effects the shader pack keeps off, of those switched on in the configuration: auroras, ground fog, dynamic
-clouds, particle weather, window frost, the lights from fireflies, flame jets and burning mobs, soft particle edges, flames on burning mobs, footprints, and
-apparitions. See `Shader Packs <../installation.html#shader-packs>`_. (*Since 26.3-5.2.0*)
+clouds, particle weather, window frost, the lights from fireflies, flame jets and burning mobs, soft particle edges, flames on burning mobs, footprints,
+apparitions, and (*since 26.3-5.3.0*) rainbows and halos. See `Shader Packs <../installation.html#shader-packs>`_. (*Since 26.3-5.2.0*)
 
-/dsactor [kind]
----------------
+/dsactor [kind] [seed]
+----------------------
 
 With no kind, lists how many of each kind of world actor are about. With a kind (``dust_devil``, ``waterspout``, ``snowspout``, ``firespout``, ``wisp``,
 ``apparition``), starts one about 16 blocks ahead of the player, whatever the biome, weather and time, for seeing how it looks. A waterspout needs open water
 there and a firespout open lava; it says so if there is none, or if world actors or that kind are turned off in the configuration or in this dimension.
 Apparitions are capped at three at a time, so one summoned past that takes the place of one there is. See `World Actors <../features.html#world-actors>`_.
 (*Added 26.3-5.2.0*)
+
+*Since 26.3-5.3.0*, a seed after the kind summons the same actor every time: the same shape, path, and life, for comparing how one looks. Without a seed, one
+is picked at random and the reply names it, so a good one can be summoned again.
 
 /dsprofile [scene] [seconds]
 ----------------------------
@@ -152,7 +162,8 @@ summary added 1.21.1-0.4.8*)
 /dsaurora [subcommand]
 ----------------------
 
-Shows tonight's realistic aurora in chat: how active it is, how far through its night, its colors, and how far away its arcs are. The subcommands hold one look until
+Shows tonight's realistic aurora in chat: how active it is, how far through its night, its colors, and how far away its arcs are. With the cinematic aurora
+(*26.3-5.3.0*), how active it is, how far through its night, and how many ribbons it has and how they are laid out. The subcommands hold one look until
 ``/dsaurora clear`` or disconnecting, to check it. They do nothing with :confval:`auroraOptions.style` set to ``CLASSIC``. (*Added 26.3-5.1.0*)
 
 .. list-table:: Aurora Subcommands
@@ -167,7 +178,7 @@ Shows tonight's realistic aurora in chat: how active it is, how far through its 
     *   - phase growth|breakup|expansion|recovery
         - Holds the aurora at that point in its night.
     *   - colour normal|red|pink|crimson
-        - Holds the aurora's colors.
+        - Holds the realistic aurora's colors. The cinematic aurora's colors are always its own.
     *   - clear
         - Lets the aurora follow its night again.
 
@@ -191,15 +202,20 @@ Dumps out cached information to the ``minecraftinstance/config/dsurround/dumps``
     *   - dimensions
         - All cached dimension information defined for Dynamic Surroundings.
     *   - blocks
-        - List of all blocks, tags, and blockstates. ``nostates`` can be specified to not emit blockstate information.
+        - List of all blocks, tags, and blockstates. ``nostates`` can be specified to not emit blockstate information. *Since 26.3-5.3.0* it also gives each
+          block's sound type and what rain sounds like on it, with what decided that: a ``rain_on_*`` or ``rain_absorbing`` tag, its sound type, or neither
+          (hard ground, as stone). A metal block that rain sounds like stone on needs ``dsurround:effects/rain_on_metal``.
     *   - blocksbytag
         - List all blocks, organized by tag.
     *   - blockconfigrules
         - Lists cached block config rules.
     *   - blockstates
         - Dumps all possible block states.
-    *   - items
-        - A dump of the item registry and the tags associated with each item.
+    *   - items \[namespace]
+        - A dump of the item registry and the tags associated with each item. *Since 26.3-5.3.0* it also gives each item's class, armor family, and sounds,
+          with the reason for each (a tag, what the item does, its equip sound, or a fallback), under a summary that counts items by class and family and lists
+          the modded items needing a look: armor in no family, armor with no equip sound, tools with no class, or a class tag the item's behavior disagrees with. With a namespace, it
+          dumps only that mod's items, to ``items-<namespace>.txt``.
     *   - tags
         - Lists all Dynamic Surroundings tags along with their members.
     *   - entities
